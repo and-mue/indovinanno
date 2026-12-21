@@ -21,6 +21,9 @@
   #manual input { width:80px; font-size:18px; padding:10px; border-radius:10px; border:0; text-align:center; }
   .bar { height:6px; background:#ffffff33; border-radius:3px; width:240px; margin:12px auto; overflow:hidden; }
   .bar div { height:100%; width:0; background:#ff4f8b; }
+  .links { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  .links a { color:#fff; text-decoration:none; font-size:15px; font-weight:600; border-radius:999px; padding:10px 16px; }
+  .links .am { background:#fa2d48; } .links .sp { background:#1db954; color:#0b2a16; }
   #msg { opacity:.7; margin-top:12px; min-height:1.2em; }
 </style>
 </head>
@@ -40,7 +43,12 @@
     <button class="ghost" id="showBtn">Auflösen</button>
     <button class="ghost" id="next">Nächste Karte</button>
   </div>
-  <div id="reveal"><div class="year"></div><div class="title"></div><div class="artist"></div></div>
+  <div id="reveal"><div class="year"></div><div class="title"></div><div class="artist"></div>
+    <div class="links">
+      <a class="am" id="appleLink" target="_blank" rel="noopener">Apple Music</a>
+      <a class="sp" id="spotifyLink" target="_blank" rel="noopener">Spotify</a>
+    </div>
+  </div>
 </div>
 <div id="msg"></div>
 
@@ -58,12 +66,34 @@ function openCard(text) {
   current = song;
   stopCam();
   audio.src = song.preview;
+  refreshPreview(song);
   $('scan').style.display = 'none';
   $('card').style.display = 'block';
   $('reveal').style.display = 'none';
   $('msg').textContent = 'Karte ' + n;
   $('play').textContent = '▶';
 }
+
+// Apple ändert Hörproben-Adressen gelegentlich: aktuelle Adresse abfragen, gespeicherte als Rückfall
+const fresh = {};
+async function refreshPreview(song) {
+  if (fresh[song.id]) return fresh[song.id];
+  try {
+    const r = await fetch('https://itunes.apple.com/lookup?country=it&id=' + song.appleId).then(r => r.json());
+    const t = r.results && r.results[0];
+    if (t && t.previewUrl) {
+      fresh[song.id] = t.previewUrl;
+      if (current === song && audio.paused && audio.currentTime === 0 && audio.src !== t.previewUrl) audio.src = t.previewUrl;
+    }
+  } catch (e) {}
+  return fresh[song.id];
+}
+audio.onerror = async () => {
+  if (!current) return;
+  const url = await refreshPreview(current);
+  if (url && audio.src !== url) { audio.src = url; audio.play().catch(() => {}); }
+  else $('msg').textContent = 'Hörprobe nicht verfügbar';
+};
 
 $('play').onclick = () => {
   if (audio.paused) { audio.play().catch(e => $('msg').textContent = 'Abspielen fehlgeschlagen: ' + e.message); }
@@ -78,8 +108,12 @@ $('showBtn').onclick = () => {
   r.querySelector('.year').textContent = current.year;
   r.querySelector('.title').textContent = current.title;
   r.querySelector('.artist').textContent = current.artist;
+  const artist = current.artist.split('/')[0].trim();
+  $('appleLink').href = current.apple || 'https://music.apple.com/it/search?term=' + encodeURIComponent(current.title + ' ' + artist);
+  $('spotifyLink').href = 'https://open.spotify.com/search/' + encodeURIComponent(current.title + ' ' + artist);
   r.style.display = 'block';
 };
+for (const a of document.querySelectorAll('.links a')) a.addEventListener('click', () => audio.pause());
 $('next').onclick = () => {
   audio.pause(); current = null;
   $('card').style.display = 'none'; $('scan').style.display = 'block'; $('msg').textContent = '';

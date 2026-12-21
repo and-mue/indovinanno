@@ -5,7 +5,8 @@
   "artist": "Nilla Pizzi",
   "title": "Grazie dei fiori",
   "appleId": 594272158,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fc/d9/e9/fcd9e9ce-4d26-87fd-1168-9ac579d48333/mzaf_15658416335110183670.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fc/d9/e9/fcd9e9ce-4d26-87fd-1168-9ac579d48333/mzaf_15658416335110183670.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/grazie-dei-fiori/594272157?i=594272158"
  },
  {
   "id": 2,
@@ -13,7 +14,8 @@
   "artist": "Gino Latilla / Quartetto Cetra",
   "title": "Vecchio scarpone",
   "appleId": 406783220,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c1/72/66/c172660d-d6fa-c032-1050-3003614fd73b/mzaf_7994400449859434753.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c1/72/66/c172660d-d6fa-c032-1050-3003614fd73b/mzaf_7994400449859434753.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/vecchio-scarpone/406783219?i=406783220"
  },
  {
   "id": 3,
@@ -21,7 +23,8 @@
   "artist": "Renato Carosone",
   "title": "Tu vuò fà l'americano",
   "appleId": 475473653,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/55/86/4e5586c3-10f3-3711-d545-65395981e8dc/mzaf_10635709115729311344.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/55/86/4e5586c3-10f3-3711-d545-65395981e8dc/mzaf_10635709115729311344.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/tu-vu%C3%B2-f%C3%A0-lamericano/475473652?i=475473653"
  },
  {
   "id": 4,
@@ -29,7 +32,8 @@
   "artist": "Domenico Modugno",
   "title": "Nel blu, dipinto di blu (Volare)",
   "appleId": 597996710,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/13/6d/af/136daf1a-98e7-0023-9065-99013713e8f7/mzaf_8762831615690777004.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/13/6d/af/136daf1a-98e7-0023-9065-99013713e8f7/mzaf_8762831615690777004.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/nel-blu-dipinto-di-blu/597996513?i=597996710"
  },
  {
   "id": 5,
@@ -37,6 +41,7 @@
   "artist": "Domenico Modugno",
   "title": "Piove (Ciao, ciao bambina)",
   "appleId": 430982348,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/62/b3/e9/62b3e9c2-ae42-4945-18ff-ce0c331143be/mzaf_1824605972476216415.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/62/b3/e9/62b3e9c2-ae42-4945-18ff-ce0c331143be/mzaf_1824605972476216415.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/piove-ciao-ciao-bambina/430982312?i=430982348"
  }
 ]
