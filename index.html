@@ -409,7 +409,7 @@ const SEITE = {
   },
   hoeren() {
     const frei = S.modus === 'frei', g = mitGettoni(), andere = g ? S.spieler.map((p, i) => ({ ...p, i })).filter(p => p.i !== S.dran && p.gettoni > 0) : [];
-    return [kopf(t('hoeren')), `<button class="platte" data-a="play">${plattenSvg('45 GIRI', SYMBOL)}</button>
+    return [kopf(t('hoeren')), `<button class="platte" data-a="play">${plattenSvg(current.code, SYMBOL)}</button>
       ${frei ? '' : `<p>${esc(t(S.modus === 'gegen' ? 'legGegen' : 'legZusammen', spieler().name))} ${g ? esc(t('bonusInfo')) : ''}</p>`}
       ${andere.length ? `<h2>${esc(t('altFrage'))}</h2><p class="klein">${esc(t('altInfo', spieler().name))}</p><div class="chips">${andere.map(p => `<button data-a="alt" data-v="${p.i}" aria-pressed="${S.alt === p.i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
       ${btn('aufloesen', t('aufloesen'), true)}${g && spieler().gettoni > 0 && S.alt === null ? btn('skip', t('skip')) : ''}
@@ -425,7 +425,7 @@ const SEITE = {
       else if (S.alt !== null) unten += `<h2>${esc(t('frage'))}</h2>` + btn('werte', spieler().name, true, S.dran) + btn('werte', S.spieler[S.alt].name + ' (Alt!)', false, S.alt) + btn('werte', t('keiner'), false, -1);
       else unten += btn('werte', t('liegt', spieler().name), true, S.dran) + btn('werte', t('liegtFalsch', spieler().name), false, -1);
     }
-    return ['', `<button class="platte" data-a="play">${plattenSvg(s.code, '')}<span class="txt"><div class="jahr">${esc(s.year)}</div><div class="titel">${esc(s.title)}</div><div class="wer">${esc(s.artist)}</div></span></button>
+    return ['', `<button class="platte" data-a="play">${plattenSvg('45 GIRI', '')}<span class="txt"><div class="jahr">${esc(s.year)}</div><div class="titel">${esc(s.title)}</div><div class="wer">${esc(s.artist)}</div></span></button>
       <div class="links"><a target="_blank" rel="noopener" href="${esc(s.apple || 'https://music.apple.com/it/search?term=' + q)}">Apple Music</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a></div>${unten}`];
   },
   rangliste() {

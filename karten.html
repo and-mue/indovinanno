@@ -68,8 +68,8 @@
   for (let x = 0; x <= 200; x += 50) for (let y = 0; y <= 250; y += 50) kreuz += `M${x - 2} ${y}h4M${x} ${y - 2}v4`;
   const kreuze = `<svg class="kreuze" viewBox="0 0 200 250"><path d="${kreuz}" stroke="#999" stroke-width=".1" fill="none"/></svg>`;
   const leer = '<div class="c"></div>';
-  const vorne = s => s ? `<div class="c front"><svg viewBox="0 0 50 50">${platte}${qrCode(s.code, 23)}${bogen(14.8, '45 GIRI', true)}${bogen(17, 'INDOVINANNO', false)}</svg></div>` : leer;
-  const hinten = s => s ? `<div class="c back"><svg viewBox="0 0 50 50">${platte}${bogen(14.8, s.code, true)}${bogen(17, 'INDOVINANNO', false)}</svg>`
+  const vorne = s => s ? `<div class="c front"><svg viewBox="0 0 50 50">${platte}${qrCode(s.code, 23)}${bogen(14.8, s.code, true)}${bogen(17, 'INDOVINANNO', false)}</svg></div>` : leer;
+  const hinten = s => s ? `<div class="c back"><svg viewBox="0 0 50 50">${platte}${bogen(14.8, '45 GIRI', true)}${bogen(17, 'INDOVINANNO', false)}</svg>`
     + `<div class="txt"><div class="year" style="color:${F}">${esc(s.year)}</div><div class="title">${esc(s.title)}</div><div class="artist">${esc(s.artist)}</div></div></div>` : leer;
 
   // Schrift verkleinern, bis alle Zeilen ins runde Label passen
