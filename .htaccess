@@ -1,0 +1,24 @@
+# Zeitreise: Einstellungen für Apache (alfahosting, all-inkl)
+
+# Immer HTTPS, sonst funktioniert die Kamera am Handy nicht
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Nicht in Suchmaschinen aufnehmen
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  # Seite und Songliste immer frisch laden, damit Änderungen sofort ankommen
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Kein Verzeichnis-Listing
+Options -Indexes
+
+# Optional: Passwortschutz. Pfad zur .htpasswd steht im Kundenmenü des Hosters.
+# AuthType Basic
+# AuthName "Zeitreise"
+# AuthUserFile /PFAD/AUS/DEM/KUNDENMENUE/.htpasswd
+# Require valid-user
