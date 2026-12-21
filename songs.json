@@ -1,12 +1,12 @@
 [
  {
   "id": 1,
-  "year": 1964,
-  "title": "Amore scusami",
-  "artist": "John Foster",
-  "appleId": 1612471293,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/64/af/af/64afaf36-83f0-e90a-b2f9-74d783b5db33/mzaf_8075864728071335905.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/amore-scusami/1612470987?i=1612471293",
+  "year": 1976,
+  "title": "Alla fiera dell'est",
+  "artist": "Angelo Branduardi",
+  "appleId": 1443480954,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/af/61/1aaf614b-6b4a-b018-e6b2-2a2a61663609/mzaf_6855756770827545271.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/alla-fiera-dellest/1443480952?i=1443480954",
   "check": false
  },
  {
@@ -21,13 +21,13 @@
  },
  {
   "id": 3,
-  "year": 1961,
-  "title": "Come sinfonia",
-  "artist": "Pino Donaggio",
-  "appleId": 663249661,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/4f/40/c2/4f40c279-df02-5df9-d0d8-42839a33b5b3/mzaf_14390518972822272192.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/come-sinfonia/663249328?i=663249661",
-  "check": false
+  "year": 1968,
+  "title": "Ho visto un re",
+  "artist": "Enzo Jannacci",
+  "appleId": 471676401,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7e/34/ff/7e34ff32-b150-3168-3404-a263f570a86c/mzaf_9746425660511157130.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/ho-visto-un-re/471676184?i=471676401",
+  "check": true
  },
  {
   "id": 4,
@@ -151,12 +151,12 @@
  },
  {
   "id": 16,
-  "year": 1963,
-  "title": "Uno per tutte",
-  "artist": "Tony Renis",
-  "appleId": 896970508,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/6a/5c/ff6a5c22-0aed-407c-7ca0-4a9c943dc1ec/mzaf_8037040875242271563.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/uno-per-tutte/896970499?i=896970508",
+  "year": 1965,
+  "title": "Viva la pappa col pomodoro",
+  "artist": "Rita Pavone",
+  "appleId": 1134570709,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/96/24/8b/96248b17-ffae-7966-ebbc-bcbdcaca60c1/mzaf_9565595559098243345.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/viva-la-pappa-col-pomodoro/1134570403?i=1134570709",
   "check": false
  },
  {
@@ -231,12 +231,12 @@
  },
  {
   "id": 24,
-  "year": 1971,
-  "title": "Il cuore è uno zingaro",
-  "artist": "Nicola Di Bari",
-  "appleId": 1591284407,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/64/a6/07/64a607e1-5080-2bf7-64c0-2182bd10d2af/mzaf_17253989314492159751.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/il-cuore-e-uno-zingaro/1591284223?i=1591284407",
+  "year": 1958,
+  "title": "Caravan petrol",
+  "artist": "Renato Carosone",
+  "appleId": 724215706,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/46/19/784619e0-fbb2-444c-eb23-ac4895a7b74b/mzaf_9088966742283119491.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/caravan-petrol/724215533?i=724215706",
   "check": false
  },
  {
@@ -361,12 +361,12 @@
  },
  {
   "id": 37,
-  "year": 1966,
-  "title": "Una casa in cima al mondo",
-  "artist": "Pino Donaggio",
-  "appleId": 724434091,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/04/a7/26/04a72618-c82b-77c6-d0d1-17c05f8c3365/mzaf_3669743086134208727.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/una-casa-in-cima-al-mondo/724433685?i=724434091",
+  "year": 1960,
+  "title": "La ballata del Cerutti",
+  "artist": "Giorgio Gaber",
+  "appleId": 1591845029,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/c4/e7/9d/c4e79dd9-7fd0-b32c-8ce3-0adb95295fcf/mzaf_12073483736317697880.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/la-ballata-del-cerutti/1591845007?i=1591845029",
   "check": false
  },
  {
@@ -501,12 +501,12 @@
  },
  {
   "id": 51,
-  "year": 1964,
-  "title": "Sei diventata nera",
-  "artist": "Los Marcellos Ferial",
-  "appleId": 669706463,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7a/c0/4a/7ac04a5c-60f1-09e0-0f32-8bd6c664fbc1/mzaf_16274252610071410080.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/sei-diventata-nera/669706001?i=669706463",
+  "year": 1979,
+  "title": "Milano e Vincenzo",
+  "artist": "Alberto Fortis",
+  "appleId": 1442932497,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e2/26/f1/e226f151-8d2a-866c-285d-cf0c87817ed7/mzaf_3539257333497862745.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/milano-e-vincenzo-remastered-2018/1442932252?i=1442932497",
   "check": false
  },
  {
@@ -611,13 +611,13 @@
  },
  {
   "id": 62,
-  "year": 1977,
-  "title": "Solo tu",
-  "artist": "Matia Bazar",
-  "appleId": 712911100,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/64/16/b4/6416b43e-43a4-06a3-3f68-692743e1d270/mzaf_1041284472144471253.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/solo-tu/712911098?i=712911100",
-  "check": true
+  "year": 1980,
+  "title": "L'isola che non c'è",
+  "artist": "Edoardo Bennato",
+  "appleId": 254250128,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/03/c8/cd03c8d7-7436-bb18-6f2b-80ddc43cb391/mzaf_11564138743140281643.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/lisola-che-non-c%C3%A8/254250114?i=254250128",
+  "check": false
  },
  {
   "id": 63,
@@ -631,13 +631,13 @@
  },
  {
   "id": 64,
-  "year": 1969,
-  "title": "Lisa dagli occhi blu",
-  "artist": "Mario Tessuto",
-  "appleId": 672189711,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/a5/ce/29/a5ce2988-06f8-b9cf-9397-8339200d9e56/mzaf_3447653859939651736.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/lisa-dagli-occhi-blu/672189184?i=672189711",
-  "check": true
+  "year": 1977,
+  "title": "Il gatto e la volpe",
+  "artist": "Edoardo Bennato",
+  "appleId": 254279372,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/36/79/c6/3679c6ca-9990-0614-acb3-073d08fa6d58/mzaf_12009538281125339607.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/il-gatto-e-la-volpe/254278600?i=254279372",
+  "check": false
  },
  {
   "id": 65,
@@ -751,12 +751,12 @@
  },
  {
   "id": 76,
-  "year": 1957,
-  "title": "Piccolissima serenata",
-  "artist": "Teddy Reno",
-  "appleId": 1876314366,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/90/28/199028db-e159-0392-563f-58e13a68bcd8/mzaf_13198724508995403501.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/piccolissima-serenata/1876314344?i=1876314366",
+  "year": 1978,
+  "title": "Generale",
+  "artist": "Francesco De Gregori",
+  "appleId": 254263491,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/45/d3/bc45d363-0c6d-525e-2101-4c7b6678b2df/mzaf_11096580398306307934.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/generale/254263489?i=254263491",
   "check": false
  },
  {
@@ -911,12 +911,12 @@
  },
  {
   "id": 92,
-  "year": 1960,
-  "title": "Il barattolo",
-  "artist": "Gianni Meccia",
-  "appleId": 926605220,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5b/68/55/5b68553e-aa4f-6ef3-3b0a-f859a5491e65/mzaf_2508683698294438884.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/il-barattolo/926605206?i=926605220",
+  "year": 1975,
+  "title": "Rimmel",
+  "artist": "Francesco De Gregori",
+  "appleId": 259987956,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/cb/47/ebcb47c8-2597-4ac8-2d14-94784b646520/mzaf_9529026728562449530.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/rimmel/259987937?i=259987956",
   "check": false
  },
  {
@@ -981,12 +981,12 @@
  },
  {
   "id": 99,
-  "year": 1968,
-  "title": "Canzone",
-  "artist": "Adriano Celentano",
-  "appleId": 1775198610,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/cb/6f/7acb6f11-553a-6edb-7791-ec1a103ec7b0/mzaf_10674195080979165939.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/canzone-remastered/1775198604?i=1775198610",
+  "year": 1979,
+  "title": "Albachiara",
+  "artist": "Vasco Rossi",
+  "appleId": 201278269,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/11/4b/c0114b8d-3e3e-1cb4-030a-426425ad29b7/mzaf_6422503058544175547.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/albachiara/201277000?i=201278269",
   "check": false
  },
  {
@@ -1001,13 +1001,13 @@
  },
  {
   "id": 101,
-  "year": 1967,
-  "title": "Nel sole",
-  "artist": "Al Bano",
-  "appleId": 714067876,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f3/e0/31/f3e0315d-850d-0ba5-078c-11c6a6699be2/mzaf_17755812615394418470.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/nel-sole/714067866?i=714067876",
-  "check": true
+  "year": 1979,
+  "title": "Je so' pazzo",
+  "artist": "Pino Daniele",
+  "appleId": 713814453,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/08/c9/4208c916-b2ed-043b-aabc-5903e0bd06a6/mzaf_16714766855387140627.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/je-so-pazzo/713814427?i=713814453",
+  "check": false
  },
  {
   "id": 102,
@@ -1031,12 +1031,12 @@
  },
  {
   "id": 104,
-  "year": 1961,
-  "title": "Legata a un granello di sabbia",
-  "artist": "Nico Fidenco",
-  "appleId": 206997209,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ae/9a/33/ae9a33e6-64c8-5160-58cb-8eb21ca4f40c/mzaf_9325831094688029332.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/legata-a-un-granello-di-sabbia/206996777?i=206997209",
+  "year": 1977,
+  "title": "Napule è",
+  "artist": "Pino Daniele",
+  "appleId": 713514736,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/be/9e/7abe9e34-a6c4-c4f7-0e57-a18955f097f3/mzaf_13728191749095817769.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/napule-%C3%A8/713514527?i=713514736",
   "check": false
  },
  {
@@ -1201,13 +1201,13 @@
  },
  {
   "id": 121,
-  "year": 1983,
-  "title": "Grazie Roma",
-  "artist": "Antonello Venditti",
-  "appleId": 204298534,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/94/90/9d949050-2302-3862-4beb-2a4e54f8b6fd/mzaf_13452000186349900454.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/grazie-roma/204290778?i=204298534",
-  "check": true
+  "year": 1966,
+  "title": "La ballata dell'amore cieco",
+  "artist": "Fabrizio De André",
+  "appleId": 185171390,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/b4/5c/7ab45c70-ad8d-c175-836e-ff6cbc2660e1/mzaf_9061201055253173181.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/la-ballata-dellamore-cieco-o-della-vanit%C3%A0/185170875?i=185171390",
+  "check": false
  },
  {
   "id": 122,
@@ -1321,12 +1321,12 @@
  },
  {
   "id": 133,
-  "year": 1967,
-  "title": "Quando dico che ti amo",
-  "artist": "Annarita Spinaci",
-  "appleId": 159170160,
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/98/55/84/9855842a-9b88-42f9-fdd7-5434f78b45f9/mzaf_10080977398465706910.plus.aac.p.m4a",
-  "apple": "https://music.apple.com/it/album/quando-dico-che-ti-amo/159170054?i=159170160",
+  "year": 1962,
+  "title": "Si è spento il sole",
+  "artist": "Adriano Celentano",
+  "appleId": 1289936453,
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/05/cd/52/05cd52e5-e434-7f84-f4ef-90e9362b1602/mzaf_3729619245257912682.plus.aac.p.m4a",
+  "apple": "https://music.apple.com/it/album/si-%C3%A8-spento-il-sole/1289936448?i=1289936453",
   "check": false
  },
  {
