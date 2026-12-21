@@ -55,15 +55,29 @@
   .chips button { font:inherit; font-size:16px; font-weight:600; min-height:44px; padding:6px 16px; border-radius:22px; border:1.5px solid var(--linie); background:#fff; color:var(--ink); overflow-wrap:anywhere; }
   .chips button[aria-pressed=true] { background:var(--f); border-color:var(--f); color:#fff; }
   /* Punktestand */
-  .stand { list-style:none; margin:16px 0 0; padding:0; border-top:1.5px solid var(--linie); }
-  .stand li { display:flex; align-items:center; gap:12px; padding:10px 4px; border-bottom:1.5px solid var(--linie); }
-  .stand .n { flex:1; min-width:0; overflow-wrap:anywhere; } .stand .dran { font-weight:800; color:var(--f); }
-  .stand .k { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stand { list-style:none; margin:16px 0 0; padding:0; }
+  .stand li { padding:10px 12px 12px; margin-bottom:8px; border:1.5px solid var(--linie); border-radius:14px; }
+  .stand li.dran { background:#fff; border-color:var(--f); }
+  .oben { display:flex; align-items:center; gap:10px; min-height:36px; }
+  .namen { display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; min-width:0; }
+  .fehlerzeile { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:15px; font-weight:600; color:#9b1c3c; }
+  .stand .n { min-width:0; font-weight:700; overflow-wrap:anywhere; } .stand .dran .n { color:var(--f); }
+  .stand .k { margin-left:auto; flex:none; font-size:16px; font-weight:600; color:var(--grau); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stand .k b { font-size:30px; line-height:1; font-weight:800; color:var(--f); }
+  /* Karten als kleine Schallplatten, 7 bis 10 pro Reihe */
+  .karten { display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:4px; margin-top:6px; }
+  .karten i { aspect-ratio:1; border-radius:4px; border:1.5px dashed #bdb8aa; }
+  .karten i.v { position:relative; border:1px solid #cfcabd; background:#fff; box-shadow:0 1px 2px #0003; }
+  /* Vinyl: Rillen, zwei Lichtreflexe */
+  .karten i.v::before { content:''; position:absolute; inset:4%; border-radius:50%; box-shadow:0 0 0 .5px #000, 0 1px 2px #0006;
+    background:conic-gradient(from 28deg, #fff0 0, #ffffff85 7%, #fff0 15% 50%, #ffffff60 57%, #fff0 65%), repeating-radial-gradient(circle, #161618 0, #37373b 1.25px, #161618 2.5px); }
+  /* Label in der Serienfarbe mit Mittelloch */
+  .karten i.v::after { content:''; position:absolute; inset:30%; border-radius:50%;
+    background:radial-gradient(circle closest-side, #fff 0 16%, #0000 26%), var(--f); }
   .runde { font-size:15px; font-weight:700; color:var(--f); margin-bottom:4px; }
-  .stand .rang { flex-wrap:wrap; row-gap:8px; } .rang .n { font-weight:700; }
   .platz { width:32px; height:32px; line-height:29px; flex:none; border-radius:50%; border:1.5px solid var(--f); color:var(--f); font-weight:800; text-align:center; font-variant-numeric:tabular-nums; } .platz.erster { background:var(--f); color:#fff; }
-  .balken { flex-basis:100%; height:6px; border-radius:3px; background:var(--linie); overflow:hidden; } .balken i { display:block; height:100%; background:var(--f); }
-  .muenzen { display:flex; gap:3px; } .muenzen i { width:12px; height:12px; border-radius:50%; border:1.5px solid #a87a12; } .muenzen i.v { background:#e0ad35; }
+  .muenzen { display:flex; flex:none; gap:3px; }   .muenzen i { width:10px; height:10px; border-radius:50%; border:1.5px solid #a87a12; } .muenzen i.v { background:#e0ad35; }
+  .muenzen.fehler i { border-color:#9b1c3c; } .muenzen.fehler i.v { background:#9b1c3c; }
   #msg { min-height:1.4em; margin:0 0 6px; font-weight:600; color:#9b1c3c; }
   dialog { border:0; padding:0; width:100%; max-width:460px; height:100%; max-height:100%; margin:0 auto; background:var(--bg); color:var(--ink); }
   .regeln { padding:14px 16px 32px; } .regeln ul { margin:0 0 12px; padding-left:22px; } .regeln li { margin-bottom:6px; }
@@ -322,20 +336,22 @@ function labelEinpassen() {
 const btn = (a, text, voll, v = '') => `<button class="btn ${voll ? 'voll' : ''}" data-a="${a}" data-v="${v}">${esc(text)}</button>`;
 const link = (a, text) => `<button class="link" data-a="${a}">${esc(text)}</button>`;
 const kopf = (h, ...p) => `<h1>${esc(h)}</h1>` + p.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
-const muenzen = n => `<span class="muenzen" role="img" aria-label="${esc(t('gettoni', n))}">${Array.from({ length: MAX_GETTONI }, (_, i) => `<i class="${i < n ? 'v' : ''}"></i>`).join('')}</span>`;
+const punkte = (n, max, text, art = '') => `<span class="muenzen ${art}" ${text ? `role="img" aria-label="${esc(text)}"` : 'aria-hidden="true"'}>${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'v' : ''}"></i>`).join('')}</span>`;
+// Eine Zeile im Spielstand: Karten groß, Gettoni oder Fehler klein beim Namen
+const standZeile = (name, karten, extra, klasse = '', platz = '') => `<li class="${klasse}"><div class="oben">${platz}<span class="namen"><span class="n">${esc(name)}</span>${extra}</span><span class="k" role="img" aria-label="${esc(t('karten', karten, S.ziel))}"><b>${karten}</b> / ${S.ziel}</span></div>`
+  + `<div class="karten" style="--n:${Math.min(10, Math.max(7, S.ziel))}" aria-hidden="true">${Array.from({ length: S.ziel }, (_, i) => `<i class="${i < karten ? 'v' : ''}"></i>`).join('')}</div></li>`;
+const gettoniVon = p => S.gettoni ? punkte(p.gettoni, MAX_GETTONI, t('gettoni', p.gettoni)) : '';
 function stand() {
   if (S.modus === 'frei') return '';
-  if (S.modus === 'zusammen') return `<ul class="stand"><li><span class="n">${esc(t('unser'))}</span><span class="k">${esc(t('karten', S.karten, S.ziel))}</span></li><li><span class="n"></span><span class="k">${esc(t('fehler', S.fehler, MAX_FEHLER))}</span></li></ul>`;
-  const l = S.spieler.map((p, i) => ({ ...p, i }));
-  return `<ul class="stand">${l.map(p => `<li class="${p.i === S.dran ? 'dran' : ''}"><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span></li>`).join('')}</ul>`;
+  if (S.modus === 'zusammen') return `<ul class="stand">${standZeile(t('unser'), S.karten, '').replace('</li>', `<div class="fehlerzeile">${punkte(S.fehler, MAX_FEHLER, '', 'fehler')}${esc(t('fehler', S.fehler, MAX_FEHLER))}</div></li>`)}</ul>`;
+  return `<ul class="stand">${S.spieler.map((p, i) => standZeile(p.name, p.karten, gettoniVon(p), i === S.dran ? 'dran' : '')).join('')}</ul>`;
 }
-
 // Rangliste: gleiche Kartenzahl, gleicher Platz
 function rangliste() {
   if (S.modus !== 'gegen') return stand();
   const l = [...S.spieler].sort((a, b) => b.karten - a.karten);
   return `<ol class="stand">${l.map(p => { const platz = 1 + l.filter(x => x.karten > p.karten).length;
-    return `<li class="rang"><span class="platz ${platz === 1 ? 'erster' : ''}">${platz}</span><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span><span class="balken"><i style="width:${Math.min(100, 100 * p.karten / S.ziel)}%"></i></span></li>`; }).join('')}</ol>`;
+    return standZeile(p.name, p.karten, gettoniVon(p), '', `<span class="platz ${platz === 1 ? 'erster' : ''}">${platz}</span>`); }).join('')}</ol>`;
 }
 const rundeText = () => S.spieler.length > 1 ? `<div class="runde">${esc(t('runde', S.runde || 1))}</div>` : '';
 
