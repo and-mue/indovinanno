@@ -59,6 +59,10 @@
   .stand li { display:flex; align-items:center; gap:12px; padding:10px 4px; border-bottom:1.5px solid var(--linie); }
   .stand .n { flex:1; min-width:0; overflow-wrap:anywhere; } .stand .dran { font-weight:800; color:var(--f); }
   .stand .k { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .runde { font-size:15px; font-weight:700; color:var(--f); margin-bottom:4px; }
+  .stand .rang { flex-wrap:wrap; row-gap:8px; } .rang .n { font-weight:700; }
+  .platz { width:32px; height:32px; line-height:29px; flex:none; border-radius:50%; border:1.5px solid var(--f); color:var(--f); font-weight:800; text-align:center; font-variant-numeric:tabular-nums; } .platz.erster { background:var(--f); color:#fff; }
+  .balken { flex-basis:100%; height:6px; border-radius:3px; background:var(--linie); overflow:hidden; } .balken i { display:block; height:100%; background:var(--f); }
   .muenzen { display:flex; gap:3px; } .muenzen i { width:12px; height:12px; border-radius:50%; border:1.5px solid #a87a12; } .muenzen i.v { background:#e0ad35; }
   #msg { min-height:1.4em; margin:0 0 6px; font-weight:600; color:#9b1c3c; }
   dialog { border:0; padding:0; width:100%; max-width:460px; height:100%; max-height:100%; margin:0 auto; background:var(--bg); color:var(--ink); }
@@ -104,21 +108,25 @@ de: {
   dran:n=>`${n} ist dran`, ziehen:'Zieh die oberste Karte, ohne sie umzudrehen, und scanne den QR-Code.', scannen:'Karte scannen', karteNr:'Kartennummer', ok:'OK',
   kaufen:`Karte ohne Raten nehmen (${KAUFPREIS} Gettoni)`, rueck:'Rückgängig', beenden:'Spiel beenden', zurueck:'Zurück',
   hoeren:'Musik hören', legGegen:n=>`${n}: Leg die Karte an die richtige Stelle in deinen Zeitstrahl.`, legZusammen:n=>`Beratet euch. ${n} legt die Karte in den Zeitstrahl.`,
-  bonusInfo:'Nenne Titel und Interpret für ein Gettone extra.', altFrage:'Alt! Wer tippt auf eine andere Stelle?', altInfo:'Kostet 1 Gettone. Nur eine Person pro Song.',
+  bonusInfo:'Nenne Titel und Interpret für ein Gettone extra.', altFrage:'Alt! Wer tippt auf eine andere Stelle?', altInfo:n=>`Tipp auf eine andere Stelle im Zeitstrahl von ${n}. Das kostet 1 Gettone. Nur eine Person pro Song.`,
   aufloesen:'Auflösen', skip:'Song überspringen (1 Gettone)', play:'Abspielen', pause:'Pause',
   umdrehen:'Dreht die Karte um und prüft, ob sie richtig liegt.', gewusst:n=>`${n} wusste Titel und Interpret (+1 Gettone)`,
   frage:'Wer lag richtig?', frageZusammen:'Liegt die Karte richtig?', richtig:'Richtig', falsch:'Falsch', keiner:'Niemand', liegt:n=>`${n} liegt richtig`, liegtFalsch:n=>`${n} liegt falsch`, naechste:'Nächste Karte',
-  mGewonnen:n=>`${n} bekommt die Karte.`, mFalsch:'Leider falsch. Die Karte kommt weg.', mRichtig:'Richtig! Die Karte bleibt liegen.', mSkip:'Übersprungen. Zieh eine neue Karte.',
-  mKauf:n=>`${n}: Nimm die oberste Karte, dreh sie um und leg sie richtig ein. Danach spielst du normal weiter.`,
+  mGewonnen:n=>`Richtig! ${n} behält die Karte.`, mAlt:n=>`Alt! ${n} bekommt die Karte und legt sie nach Jahr in den eigenen Zeitstrahl.`,
+  runde:n=>`Runde ${n}`, rundeEnde:n=>`Stand nach Runde ${n}`, rundeStart:n=>`Weiter mit Runde ${n}`, mFalsch:'Leider falsch. Die Karte kommt weg.', mRichtig:'Richtig! Die Karte bleibt liegen.', mSkip:'Übersprungen. Zieh eine neue Karte.',
+  mKauf:n=>`${n}: Nimm die oberste Karte, dreh sie um und leg sie nach Jahr in deinen Zeitstrahl. Danach spielst du normal weiter.`,
   karten:(a,b)=>`${a} von ${b} Karten`, fehler:(a,b)=>`${a} von ${b} Fehlern`, gettoni:n=>`${n} Gettoni`, unser:'Unser Zeitstrahl',
   sieg:n=>`${n} gewinnt!`, gleichstand:n=>`Gleichstand: ${n}`, geschafft:'Geschafft!', verloren:'Leider verloren', ende:'Spiel beendet', nochmal:'Nochmal mit denselben Spielern', aendern:'Neues Spiel einrichten',
   nichtGefunden:c=>`Karte ${c} nicht gefunden`, schon:c=>`Karte ${c} war in diesem Spiel schon dran.`, keineKamera:'Kamera nicht verfügbar. Tipp die Kartennummer ein.', keineProbe:'Hörprobe nicht verfügbar', keineListe:'Songliste nicht geladen. Prüf die Internetverbindung.',
   regelText:[
-    ['Ziel',['Hört Songs und legt sie nach Erscheinungsjahr in die richtige Reihenfolge. Wer zuerst die gewählte Zahl an Karten hat, gewinnt. Die Startkarte zählt mit.']],
-    ['Ein Zug',['Zieh die oberste Karte, ohne sie umzudrehen, und scanne sie.','Hör den Song, so oft du willst.','Leg die Karte in deinen Zeitstrahl: davor, dazwischen oder danach.','Dreh sie um. Liegt sie richtig, bleibt sie. Sonst kommt sie weg.']],
+    ['Ziel',['Hört Songs und ordnet sie nach Erscheinungsjahr. Jeder hat einen eigenen Zeitstrahl vor sich liegen, das ist eine Reihe von Karten, links die älteste, rechts die neueste. Wer zuerst die gewählte Zahl an Karten im eigenen Zeitstrahl hat, gewinnt. Die Startkarte zählt mit.']],
+    ['Ein Zug',['Zieh die oberste Karte, ohne sie umzudrehen, und scanne sie.','Hör den Song, so oft du willst.','Leg die Karte an die richtige Stelle in deinen Zeitstrahl: davor, dazwischen oder danach.','Dreh sie um. Liegt sie richtig, behältst du sie. Sonst kommt sie weg.']],
     ['Gleiches Jahr',['Haben zwei Karten dasselbe Jahr, sind beide Reihenfolgen richtig.']],
-    ['Gettoni',[`Jeder startet mit ${START_GETTONI} Gettoni und kann höchstens ${MAX_GETTONI} haben.`,'+1: Du bist dran und nennst Titel und Interpret.','-1: Du überspringst den Song und ziehst eine neue Karte.','-1: Du rufst "Alt!", bevor die Karte umgedreht wird, und tippst auf eine andere Stelle. Liegt die Person am Zug falsch und du richtig, bekommst du die Karte. Pro Song kann das nur eine Person.',`-${KAUFPREIS}: Du nimmst am Anfang deines Zugs eine Karte ohne Raten und spielst dann normal weiter.`]],
-    ['Gemeinsam',[`Alle bauen zusammen einen Zeitstrahl, ohne Gettoni. Reihum legt eine Person die Karte, alle dürfen mitreden. Beim ${MAX_FEHLER}. Fehler ist das Spiel verloren.`]],
+    ['Runden',['Eine Runde ist vorbei, wenn alle einmal dran waren. Dann zeigt die App die Rangliste.']],
+    ['Gettoni: Münzen für Extras',[`Jeder startet mit ${START_GETTONI} Gettoni und kann höchstens ${MAX_GETTONI} haben. Ihr könnt auch ganz ohne Gettoni spielen.`,'Verdienen (+1): Du bist dran und nennst Titel und Interpret. Das zählt auch, wenn die Karte falsch liegt.','Überspringen (-1): Du bist dran, kennst den Song nicht und ziehst eine neue Karte.',`Karte nehmen (-${KAUFPREIS}): Du nimmst am Anfang deines Zugs die oberste Karte, drehst sie um und legst sie ohne Raten in deinen Zeitstrahl. Danach spielst du normal weiter.`,'"Alt!" (-1): Jemand anderes ist dran und du glaubst, die Karte liegt falsch. Dann kannst du sie klauen.']],
+    ['So geht "Alt!"',['Ruf "Alt!", bevor die Karte umgedreht wird, und zeig im Zeitstrahl der Person am Zug auf die Stelle, die du für richtig hältst.','Du bekommst die Karte nur, wenn die Person am Zug falsch liegt und du richtig. Du legst sie dann nach Jahr in deinen eigenen Zeitstrahl.','Das Gettone ist in jedem Fall weg. Pro Song kann nur eine Person "Alt!" rufen.']],
+    ['Beispiel',['Anna hat die Karten 1960 und 1970. Sie legt die neue Karte dazwischen.','Ben ruft "Alt!" und zeigt auf die Stelle nach 1970.','Die Karte zeigt 1975: Ben hat recht und legt sie in seinen eigenen Zeitstrahl.','Die Karte zeigt 1965: Anna hat recht und behält sie.']],
+    ['Gemeinsam',[`Nur hier gibt es einen einzigen Zeitstrahl für alle, ohne Gettoni. Reihum legt eine Person die Karte, alle dürfen mitreden. Beim ${MAX_FEHLER}. Fehler ist das Spiel verloren.`]],
     ['Wie viele Spieler?',['Am besten 2 bis 6 Spieler. Bei mehr Leuten spielt ihr in Teams.']]]
 },
 it: {
@@ -134,21 +142,25 @@ it: {
   dran:n=>`Tocca a ${n}`, ziehen:'Pesca la prima carta senza girarla e scansiona il codice QR.', scannen:'Scansiona la carta', karteNr:'Numero della carta', ok:'OK',
   kaufen:`Prendi una carta senza indovinare (${KAUFPREIS} gettoni)`, rueck:'Annulla ultima mossa', beenden:'Termina partita', zurueck:'Indietro',
   hoeren:'Ascolta la musica', legGegen:n=>`${n}: metti la carta al posto giusto nella tua linea del tempo.`, legZusammen:n=>`Decidete insieme. ${n} mette la carta nella linea del tempo.`,
-  bonusInfo:"Di' titolo e interprete per un gettone in più.", altFrage:'Alt! Chi sceglie un altro posto?', altInfo:'Costa 1 gettone. Solo una persona per canzone.',
+  bonusInfo:"Di' titolo e interprete per un gettone in più.", altFrage:'Alt! Chi sceglie un altro posto?', altInfo:n=>`Scegli un altro posto nella linea del tempo di ${n}. Costa 1 gettone. Solo una persona per canzone.`,
   aufloesen:'Mostra la soluzione', skip:'Salta la canzone (1 gettone)', play:'Riproduci', pause:'Pausa',
   umdrehen:'Girate la carta e controllate se è al posto giusto.', gewusst:n=>`${n} sapeva titolo e interprete (+1 gettone)`,
   frage:'Chi ha indovinato?', frageZusammen:'La carta è al posto giusto?', richtig:'Giusto', falsch:'Sbagliato', keiner:'Nessuno', liegt:n=>`${n} ha indovinato`, liegtFalsch:n=>`${n} ha sbagliato`, naechste:'Prossima carta',
-  mGewonnen:n=>`${n} prende la carta.`, mFalsch:'Purtroppo è sbagliato. La carta si scarta.', mRichtig:'Giusto! La carta resta.', mSkip:'Canzone saltata. Pesca una nuova carta.',
-  mKauf:n=>`${n}: prendi la prima carta, girala e mettila al posto giusto. Poi gioca normalmente.`,
+  mGewonnen:n=>`Giusto! ${n} tiene la carta.`, mAlt:n=>`Alt! ${n} prende la carta e la mette nella propria linea del tempo, secondo l'anno.`,
+  runde:n=>`Giro ${n}`, rundeEnde:n=>`Classifica dopo il giro ${n}`, rundeStart:n=>`Avanti con il giro ${n}`, mFalsch:'Purtroppo è sbagliato. La carta si scarta.', mRichtig:'Giusto! La carta resta.', mSkip:'Canzone saltata. Pesca una nuova carta.',
+  mKauf:n=>`${n}: prendi la prima carta, girala e mettila nella tua linea del tempo secondo l'anno. Poi gioca normalmente.`,
   karten:(a,b)=>`${a} carte su ${b}`, fehler:(a,b)=>`${a} errori su ${b}`, gettoni:n=>`${n} gettoni`, unser:'La nostra linea del tempo',
   sieg:n=>`Vince ${n}!`, gleichstand:n=>`Parità: ${n}`, geschafft:'Ce l\'avete fatta!', verloren:'Partita persa', ende:'Partita terminata', nochmal:'Ancora con gli stessi giocatori', aendern:'Prepara una nuova partita',
   nichtGefunden:c=>`Carta ${c} non trovata`, schon:c=>`La carta ${c} è già uscita in questa partita.`, keineKamera:'Fotocamera non disponibile. Scrivi il numero della carta.', keineProbe:'Anteprima non disponibile', keineListe:'Elenco delle canzoni non caricato. Controlla la connessione.',
   regelText:[
-    ['Obiettivo',["Ascoltate le canzoni e mettetele in ordine secondo l'anno di uscita. Vince chi arriva per primo al numero di carte scelto. La carta iniziale conta."]],
-    ['Un turno',['Pesca la prima carta senza girarla e scansionala.','Ascolta la canzone quante volte vuoi.','Metti la carta nella tua linea del tempo: prima, in mezzo o dopo.','Girala. Se è al posto giusto resta, altrimenti si scarta.']],
-    ['Stesso anno',["Se due carte hanno lo stesso anno, vanno bene entrambi gli ordini."]],
-    ['Gettoni',[`Ognuno inizia con ${START_GETTONI} gettoni e può averne al massimo ${MAX_GETTONI}.`,"+1: è il tuo turno e dici titolo e interprete.",'-1: salti la canzone e peschi una nuova carta.','-1: gridi "Alt!" prima che la carta venga girata e scegli un altro posto. Se chi è di turno sbaglia e tu hai ragione, la carta è tua. Può farlo solo una persona per canzone.',`-${KAUFPREIS}: all'inizio del turno prendi una carta senza indovinare, poi giochi normalmente.`]],
-    ['Insieme',[`Tutti costruiscono una sola linea del tempo, senza gettoni. A turno una persona mette la carta e tutti possono dare consigli. Al ${MAX_FEHLER}º errore la partita è persa.`]],
+    ['Obiettivo',["Ascoltate le canzoni e ordinatele secondo l'anno di uscita. Ognuno ha davanti a sé la propria linea del tempo, cioè una fila di carte: a sinistra la più vecchia, a destra la più recente. Vince chi arriva per primo al numero di carte scelto nella propria linea. La carta iniziale conta."]],
+    ['Un turno',['Pesca la prima carta senza girarla e scansionala.','Ascolta la canzone quante volte vuoi.','Metti la carta al posto giusto nella tua linea del tempo: prima, in mezzo o dopo.','Girala. Se è al posto giusto la tieni, altrimenti si scarta.']],
+    ['Stesso anno',['Se due carte hanno lo stesso anno, vanno bene entrambi gli ordini.']],
+    ['Giri',["Un giro finisce quando tutti hanno giocato una volta. Poi l'app mostra la classifica."]],
+    ['Gettoni: monete per gli extra',[`Ognuno inizia con ${START_GETTONI} gettoni e può averne al massimo ${MAX_GETTONI}. Potete anche giocare senza gettoni.`,"Guadagnare (+1): è il tuo turno e dici titolo e interprete. Vale anche se la carta è al posto sbagliato.",'Saltare (-1): è il tuo turno, non conosci la canzone e peschi una nuova carta.',`Prendere una carta (-${KAUFPREIS}): all'inizio del turno prendi la prima carta, la giri e la metti nella tua linea del tempo senza indovinare. Poi giochi normalmente.`,'"Alt!" (-1): tocca a un\'altra persona e pensi che la carta sia al posto sbagliato. Allora puoi rubarla.']],
+    ['Come funziona "Alt!"',['Grida "Alt!" prima che la carta venga girata e indica il posto che ti sembra giusto nella linea del tempo di chi è di turno.','Prendi la carta solo se chi è di turno sbaglia e tu hai ragione. Poi la metti nella tua linea del tempo, secondo l\'anno.','Il gettone è speso in ogni caso. Solo una persona per canzone può gridare "Alt!".']],
+    ['Esempio',['Anna ha le carte 1960 e 1970. Mette la nuova carta in mezzo.','Ben grida "Alt!" e indica il posto dopo il 1970.','La carta dice 1975: Ben ha ragione e la mette nella propria linea del tempo.','La carta dice 1965: Anna ha ragione e la tiene.']],
+    ['Insieme',[`Solo qui c'è un'unica linea del tempo per tutti, senza gettoni. A turno una persona mette la carta e tutti possono dare consigli. Al ${MAX_FEHLER}º errore la partita è persa.`]],
     ['Quanti giocatori?',['Meglio da 2 a 6 giocatori. Se siete di più, giocate a squadre.']]]
 },
 en: {
@@ -164,21 +176,25 @@ en: {
   dran:n=>`${n}'s turn`, ziehen:'Draw the top card without turning it over and scan the QR code.', scannen:'Scan card', karteNr:'Card number', ok:'OK',
   kaufen:`Take a card without guessing (${KAUFPREIS} gettoni)`, rueck:'Undo', beenden:'End game', zurueck:'Back',
   hoeren:'Listen to the music', legGegen:n=>`${n}: put the card in the right place in your timeline.`, legZusammen:n=>`Decide together. ${n} puts the card in the timeline.`,
-  bonusInfo:'Name the title and artist for an extra gettone.', altFrage:'Alt! Who picks a different place?', altInfo:'Costs 1 gettone. Only one person per song.',
+  bonusInfo:'Name the title and artist for an extra gettone.', altFrage:'Alt! Who picks a different place?', altInfo:n=>`Pick a different place in ${n}'s timeline. It costs 1 gettone. Only one person per song.`,
   aufloesen:'Show answer', skip:'Skip song (1 gettone)', play:'Play', pause:'Pause',
   umdrehen:'Turn the card over and check whether it is in the right place.', gewusst:n=>`${n} knew the title and artist (+1 gettone)`,
   frage:'Who was right?', frageZusammen:'Is the card in the right place?', richtig:'Right', falsch:'Wrong', keiner:'Nobody', liegt:n=>`${n} was right`, liegtFalsch:n=>`${n} was wrong`, naechste:'Next card',
-  mGewonnen:n=>`${n} gets the card.`, mFalsch:'Sorry, wrong. Discard the card.', mRichtig:'Right! The card stays.', mSkip:'Skipped. Draw a new card.',
-  mKauf:n=>`${n}: take the top card, turn it over and put it in the right place. Then play your turn as usual.`,
+  mGewonnen:n=>`Right! ${n} keeps the card.`, mAlt:n=>`Alt! ${n} gets the card and puts it in their own timeline, in order of year.`,
+  runde:n=>`Round ${n}`, rundeEnde:n=>`Standings after round ${n}`, rundeStart:n=>`On to round ${n}`, mFalsch:'Sorry, wrong. Discard the card.', mRichtig:'Right! The card stays.', mSkip:'Skipped. Draw a new card.',
+  mKauf:n=>`${n}: take the top card, turn it over and put it in your timeline in order of year. Then play your turn as usual.`,
   karten:(a,b)=>`${a} of ${b} cards`, fehler:(a,b)=>`${a} of ${b} mistakes`, gettoni:n=>`${n} gettoni`, unser:'Our timeline',
   sieg:n=>`${n} wins!`, gleichstand:n=>`Tie: ${n}`, geschafft:'You did it!', verloren:'Game lost', ende:'Game ended', nochmal:'Play again with the same players', aendern:'Set up a new game',
   nichtGefunden:c=>`Card ${c} not found`, schon:c=>`Card ${c} has already come up in this game.`, keineKamera:'Camera not available. Type in the card number.', keineProbe:'Preview not available', keineListe:'Song list not loaded. Check your internet connection.',
   regelText:[
-    ['Goal',['Listen to songs and put them in order by release year. The first to reach the chosen number of cards wins. The starting card counts.']],
-    ['Your turn',['Draw the top card without turning it over and scan it.','Listen to the song as often as you like.','Put the card in your timeline: before, between or after.','Turn it over. If it is in the right place, it stays. If not, discard it.']],
+    ['Goal',['Listen to songs and put them in order by release year. Everyone has their own timeline in front of them: a row of cards with the oldest on the left and the newest on the right. The first to reach the chosen number of cards in their own timeline wins. The starting card counts.']],
+    ['Your turn',['Draw the top card without turning it over and scan it.','Listen to the song as often as you like.','Put the card in the right place in your timeline: before, between or after.','Turn it over. If it is in the right place, you keep it. If not, discard it.']],
     ['Same year',['If two cards have the same year, either order is right.']],
-    ['Gettoni (tokens)',[`Everyone starts with ${START_GETTONI} gettoni and can hold up to ${MAX_GETTONI}.`,'+1: On your turn, you name the title and artist.','-1: You skip the song and draw a new card.','-1: You call "Alt!" before the card is turned over and pick a different place. If the player whose turn it is was wrong and you are right, you get the card. Only one person can do this per song.',`-${KAUFPREIS}: At the start of your turn, you take a card without guessing, then play as usual.`]],
-    ['Together',[`Everyone builds one timeline, without gettoni. Players take turns placing the card, and everyone can give advice. Mistake number ${MAX_FEHLER} loses the game.`]],
+    ['Rounds',['A round is over when everyone has had one turn. The app then shows the standings.']],
+    ['Gettoni: coins for extras',[`Everyone starts with ${START_GETTONI} gettoni and can hold up to ${MAX_GETTONI}. You can also play without them.`,'Earn (+1): On your turn, you name the title and artist. This counts even if the card is in the wrong place.','Skip (-1): On your turn, you do not know the song and draw a new card.',`Take a card (-${KAUFPREIS}): At the start of your turn, you take the top card, turn it over and put it in your timeline without guessing. Then you play as usual.`,'"Alt!" (-1): It is someone else\'s turn and you think the card is in the wrong place. You can try to steal it.']],
+    ['How "Alt!" works',['Call "Alt!" before the card is turned over and point to the place you think is right in the timeline of the player whose turn it is.','You only get the card if that player is wrong and you are right. You then put it in your own timeline, in order of year.','The gettone is spent either way. Only one person per song can call "Alt!".']],
+    ['Example',['Anna has the cards 1960 and 1970. She puts the new card between them.','Ben calls "Alt!" and points to the place after 1970.','The card says 1975: Ben is right and puts it in his own timeline.','The card says 1965: Anna is right and keeps it.']],
+    ['Together',[`Only here is there a single timeline for everyone, without gettoni. Players take turns placing the card, and everyone can give advice. Mistake number ${MAX_FEHLER} loses the game.`]],
     ['How many players?',['Best with 2 to 6 players. With more people, play in teams.']]]
 }};
 
@@ -203,7 +219,7 @@ function gehe(phase) { S.phase = phase; meldung(''); render(); window.scrollTo(0
 function meldung(s) { $('msg').textContent = s; }
 
 function spielStart(modus) {
-  S = { phase: modus === 'frei' ? 'zug' : 'start', modus, ziel: zielVon(), gettoni: cfg.gettoni, dran: 0, karten: 1, fehler: 0,
+  S = { phase: modus === 'frei' ? 'zug' : 'start', modus, ziel: zielVon(), gettoni: cfg.gettoni, dran: 0, runde: 1, karten: 1, fehler: 0,
         gespielt: [], karte: null, alt: null, gewusst: false, info: null,
         spieler: modus === 'frei' ? [] : cfg.namen.map((n, i) => ({ name: n.trim() || t('spielerN', i + 1), karten: 1, gettoni: START_GETTONI })) };
   verlauf = [];
@@ -213,7 +229,9 @@ function naechsterZug(info) {
   audio.pause();
   if (S.spieler.length) S.dran = (S.dran + 1) % S.spieler.length;
   Object.assign(S, { karte: null, alt: null, gewusst: false, info });
-  gehe('zug');
+  const rundeVorbei = S.spieler.length > 1 && S.dran === 0;
+  if (rundeVorbei) S.runde = (S.runde || 1) + 1;
+  gehe(rundeVorbei && S.modus === 'gegen' ? 'rangliste' : 'zug');
 }
 function werte(wer) { // Index des Spielers, der die Karte bekommt, oder -1
   merkeSchritt();
@@ -222,12 +240,13 @@ function werte(wer) { // Index des Spielers, der die Karte bekommt, oder -1
     if (S.karten >= S.ziel || S.fehler >= MAX_FEHLER) { audio.pause(); return gehe('ende'); }
     return naechsterZug([wer >= 0 ? 'mRichtig' : 'mFalsch']);
   }
+  const davor = S.dran;
   if (mitGettoni()) {
     if (S.alt !== null) S.spieler[S.alt].gettoni--;
     if (S.gewusst) spieler().gettoni = Math.min(MAX_GETTONI, spieler().gettoni + 1);
   }
   if (wer >= 0 && ++S.spieler[wer].karten >= S.ziel) { audio.pause(); return gehe('ende'); }
-  naechsterZug(wer >= 0 ? ['mGewonnen', S.spieler[wer].name] : ['mFalsch']);
+  naechsterZug(wer >= 0 ? [wer === davor ? 'mGewonnen' : 'mAlt', S.spieler[wer].name] : ['mFalsch']);
 }
 
 const AKTION = {
@@ -238,6 +257,7 @@ const AKTION = {
   starten: () => spielStart(cfg.modus),
   frei: () => spielStart('frei'),
   los: () => gehe('zug'),
+  runde: () => { S.info = null; gehe('zug'); },
   setup: () => { S = { phase:'setup' }; verlauf = []; gehe('setup'); },
   scannen: () => { kameraErlaubt = true; kameraAn(); },
   nummer: () => { if ($('num').value.trim()) oeffneKarte($('num').value); },
@@ -306,10 +326,18 @@ const muenzen = n => `<span class="muenzen" role="img" aria-label="${esc(t('gett
 function stand() {
   if (S.modus === 'frei') return '';
   if (S.modus === 'zusammen') return `<ul class="stand"><li><span class="n">${esc(t('unser'))}</span><span class="k">${esc(t('karten', S.karten, S.ziel))}</span></li><li><span class="n"></span><span class="k">${esc(t('fehler', S.fehler, MAX_FEHLER))}</span></li></ul>`;
-  let l = S.spieler.map((p, i) => ({ ...p, i }));
-  if (S.phase === 'ende') l.sort((a, b) => b.karten - a.karten);
-  return `<ul class="stand">${l.map(p => `<li class="${S.phase !== 'ende' && p.i === S.dran ? 'dran' : ''}"><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span></li>`).join('')}</ul>`;
+  const l = S.spieler.map((p, i) => ({ ...p, i }));
+  return `<ul class="stand">${l.map(p => `<li class="${p.i === S.dran ? 'dran' : ''}"><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span></li>`).join('')}</ul>`;
 }
+
+// Rangliste: gleiche Kartenzahl, gleicher Platz
+function rangliste() {
+  if (S.modus !== 'gegen') return stand();
+  const l = [...S.spieler].sort((a, b) => b.karten - a.karten);
+  return `<ol class="stand">${l.map(p => { const platz = 1 + l.filter(x => x.karten > p.karten).length;
+    return `<li class="rang"><span class="platz ${platz === 1 ? 'erster' : ''}">${platz}</span><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span><span class="balken"><i style="width:${Math.min(100, 100 * p.karten / S.ziel)}%"></i></span></li>`; }).join('')}</ol>`;
+}
+const rundeText = () => S.spieler.length > 1 ? `<div class="runde">${esc(t('runde', S.runde || 1))}</div>` : '';
 
 const SEITE = {
   setup() {
@@ -329,7 +357,7 @@ const SEITE = {
   },
   zug() {
     const frei = S.modus === 'frei';
-    return [(S.info ? `<div class="hinweis">${esc(t(...S.info))}</div>` : '') + kopf(frei ? t('hoeren') : t('dran', spieler().name), t('ziehen')),
+    return [(S.info ? `<div class="hinweis">${esc(t(...S.info))}</div>` : '') + rundeText() + kopf(frei ? t('hoeren') : t('dran', spieler().name), t('ziehen')),
       `<div id="scanBtn">${btn('scannen', t('scannen'), true)}</div>
       <div class="nummer"><input type="text" id="num" placeholder="N042" aria-label="${esc(t('karteNr'))}" autocapitalize="characters" autocomplete="off">${btn('nummer', t('ok'))}</div>
       ${!frei && mitGettoni() && spieler().gettoni >= KAUFPREIS ? btn('kaufen', t('kaufen')) : ''}${stand()}
@@ -339,7 +367,7 @@ const SEITE = {
     const frei = S.modus === 'frei', g = mitGettoni(), andere = g ? S.spieler.map((p, i) => ({ ...p, i })).filter(p => p.i !== S.dran && p.gettoni > 0) : [];
     return [kopf(t('hoeren')), `<button class="platte" data-a="play">${plattenSvg('45 GIRI', SYMBOL)}</button>
       ${frei ? '' : `<p>${esc(t(S.modus === 'gegen' ? 'legGegen' : 'legZusammen', spieler().name))} ${g ? esc(t('bonusInfo')) : ''}</p>`}
-      ${andere.length ? `<h2>${esc(t('altFrage'))}</h2><p class="klein">${esc(t('altInfo'))}</p><div class="chips">${andere.map(p => `<button data-a="alt" data-v="${p.i}" aria-pressed="${S.alt === p.i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
+      ${andere.length ? `<h2>${esc(t('altFrage'))}</h2><p class="klein">${esc(t('altInfo', spieler().name))}</p><div class="chips">${andere.map(p => `<button data-a="alt" data-v="${p.i}" aria-pressed="${S.alt === p.i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
       ${btn('aufloesen', t('aufloesen'), true)}${g && spieler().gettoni > 0 && S.alt === null ? btn('skip', t('skip')) : ''}
       <div class="fuss">${link('zurueck', t('zurueck'))}</div>`];
   },
@@ -356,11 +384,14 @@ const SEITE = {
     return ['', `<button class="platte" data-a="play">${plattenSvg(s.code, '')}<span class="txt"><div class="jahr">${esc(s.year)}</div><div class="titel">${esc(s.title)}</div><div class="wer">${esc(s.artist)}</div></span></button>
       <div class="links"><a target="_blank" rel="noopener" href="${esc(s.apple || 'https://music.apple.com/it/search?term=' + q)}">Apple Music</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a></div>${unten}`];
   },
+  rangliste() {
+    return [(S.info ? `<div class="hinweis">${esc(t(...S.info))}</div>` : '') + kopf(t('rundeEnde', S.runde - 1)), rangliste() + `<div style="height:20px"></div>${btn('runde', t('rundeStart', S.runde), true)}<div class="fuss">${verlauf.length ? link('undo', t('rueck')) : ''}${link('beenden', t('beenden'))}</div>`];
+  },
   ende() {
     let h;
     if (S.modus === 'zusammen') h = S.karten >= S.ziel ? t('geschafft') : S.fehler >= MAX_FEHLER ? t('verloren') : t('ende');
     else { const m = Math.max(...S.spieler.map(p => p.karten)), g = S.spieler.filter(p => p.karten === m).map(p => p.name); h = g.length > 1 ? t('gleichstand', g.join(', ')) : t('sieg', g[0]); }
-    return [kopf(h), stand() + `<div style="height:20px"></div>${btn('starten', t('nochmal'), true)}${btn('setup', t('aendern'))}<div class="fuss">${verlauf.length ? link('undo', t('rueck')) : ''}</div>`];
+    return [rundeText() + kopf(h), rangliste() + `<div style="height:20px"></div>${btn('starten', t('nochmal'), true)}${btn('setup', t('aendern'))}<div class="fuss">${verlauf.length ? link('undo', t('rueck')) : ''}</div>`];
   }
 };
 
