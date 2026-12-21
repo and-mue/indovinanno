@@ -4,135 +4,468 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Zeitreise</title>
+<meta name="theme-color" content="#f3f1eb">
+<title>Indovinanno</title>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-  body { margin:0; font-family:-apple-system,system-ui,sans-serif; background:#1b1530; color:#fff;
-         min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px; box-sizing:border-box; }
-  h1 { margin:0 0 20px; font-size:28px; letter-spacing:1px; }
-  #reader { width:100%; max-width:360px; border-radius:16px; overflow:hidden; }
-  button { font:inherit; font-size:18px; border:0; border-radius:999px; padding:14px 28px; margin:8px; cursor:pointer; }
-  .primary { background:#ff4f8b; color:#fff; } .ghost { background:#ffffff22; color:#fff; }
-  #play { width:160px; height:160px; border-radius:50%; font-size:48px; }
-  #card { display:none; text-align:center; margin-top:16px; }
-  #reveal { display:none; margin-top:16px; background:#fff; color:#1b1530; border-radius:16px; padding:20px 28px; }
-  #reveal .year { font-size:56px; font-weight:800; } #reveal .artist { font-size:18px; opacity:.7; }
-  #manual { margin-top:20px; display:flex; gap:8px; align-items:center; }
-  #manual input { width:100px; font-size:18px; padding:10px; border-radius:10px; border:0; text-align:center; }
-  .bar { height:6px; background:#ffffff33; border-radius:3px; width:240px; margin:12px auto; overflow:hidden; }
-  .bar div { height:100%; width:0; background:#ff4f8b; }
-  .links { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
-  .links a { color:#fff; text-decoration:none; font-size:15px; font-weight:600; border-radius:999px; padding:10px 16px; }
-  .links .am { background:#fa2d48; } .links .sp { background:#1db954; color:#0b2a16; }
-  #msg { opacity:.7; margin-top:12px; min-height:1.2em; }
+  :root { --f:#0b5c6b; --bg:#f3f1eb; --ink:#1d1d1f; --grau:#5f5f63; --linie:#d6d2c7; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:-apple-system,system-ui,sans-serif; font-size:17px; line-height:1.4; background:var(--bg); color:var(--ink); }
+  #app { max-width:460px; min-height:100vh; min-height:100dvh; margin:0 auto; padding:14px 16px 32px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:18px; }
+  .logo { font-weight:800; letter-spacing:2.5px; font-size:16px; color:var(--f); }
+  .tools { display:flex; gap:6px; }
+  .tools button, .tools select { font:inherit; font-size:15px; font-weight:600; height:40px; border:1.5px solid var(--linie); border-radius:20px; background:#fff; color:var(--f); padding:0 12px; }
+  h1 { font-size:27px; line-height:1.15; margin:0 0 8px; text-wrap:balance; }
+  h2 { font-size:16px; margin:22px 0 8px; }
+  p { margin:0 0 12px; text-wrap:pretty; } .klein { font-size:15px; color:var(--grau); }
+  button { cursor:pointer; touch-action:manipulation; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--f); outline-offset:2px; }
+  .btn { font:inherit; font-weight:700; display:block; width:100%; min-height:52px; padding:12px 18px; margin:0 0 10px; border-radius:26px; border:2px solid var(--f); background:#fff; color:var(--f); }
+  .btn.voll { background:var(--f); color:#fff; }
+  .link { font:inherit; font-size:15px; font-weight:600; border:0; background:none; color:var(--grau); text-decoration:underline; padding:12px 8px; }
+  .fuss { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 12px; margin-top:10px; }
+  .wahl { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; border:2px solid var(--f); border-radius:26px; overflow:hidden; background:#fff; }
+  .wahl button { font:inherit; font-weight:700; min-height:48px; border:0; background:none; color:var(--f); }
+  .wahl button[aria-pressed=true] { background:var(--f); color:#fff; }
+  .name { display:flex; gap:8px; margin-bottom:8px; }
+  input[type=text] { font:inherit; min-width:0; flex:1; height:48px; padding:0 14px; border:1.5px solid var(--linie); border-radius:12px; background:#fff; color:var(--ink); }
+  .rund { font:inherit; font-size:22px; font-weight:700; width:48px; height:48px; flex:none; border-radius:50%; border:1.5px solid var(--linie); background:#fff; color:var(--f); }
+  .rund:disabled { opacity:.35; }
+  .zeile { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .stepper { display:flex; align-items:center; gap:10px; } .stepper b { font-size:26px; min-width:36px; text-align:center; color:var(--f); font-variant-numeric:tabular-nums; }
+  .check { display:flex; align-items:center; gap:12px; min-height:48px; font-weight:600; }
+  .check input { width:24px; height:24px; flex:none; accent-color:var(--f); }
+  .hinweis { background:#fff; border:1.5px solid var(--linie); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
+  #reader { width:100%; max-width:320px; margin:0 auto 14px; border-radius:18px; overflow:hidden; background:#ddd; }
+  .nummer { display:flex; align-items:center; gap:8px; margin:4px 0 16px; } .nummer input { text-align:center; } .nummer .btn { width:auto; margin:0; }
+  /* Schallplatte */
+  .platte { position:relative; display:block; width:min(78vw,310px); aspect-ratio:1; margin:6px auto 18px; padding:0; border:0; background:none; border-radius:50%; font:inherit; color:inherit; }
+  .platte svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .dreh { transform-origin:25px 25px; animation:dreh 2.6s linear infinite paused; } .laeuft .dreh { animation-play-state:running; }
+  .arm { transform-origin:45.8px 4.6px; transform:rotate(-13deg); transition:transform .6s ease; }
+  @keyframes dreh { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .dreh { animation:none; } .arm { transition:none; } }
+  .txt { position:absolute; inset:0; margin:auto; width:66%; height:max-content; text-align:center; text-wrap:balance; font-size:19px; }
+  .jahr { font-size:2.7em; font-weight:800; line-height:1; color:var(--f); } .titel { font-weight:700; margin-top:.25em; line-height:1.15; } .wer { font-size:.84em; color:var(--grau); margin-top:.2em; line-height:1.15; }
+  .links { display:flex; gap:8px; justify-content:center; margin:0 0 16px; }
+  .links a { color:var(--f); background:#fff; border:1.5px solid var(--linie); text-decoration:none; font-size:15px; font-weight:600; border-radius:22px; padding:10px 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .chips button { font:inherit; font-size:16px; font-weight:600; min-height:44px; padding:6px 16px; border-radius:22px; border:1.5px solid var(--linie); background:#fff; color:var(--ink); overflow-wrap:anywhere; }
+  .chips button[aria-pressed=true] { background:var(--f); border-color:var(--f); color:#fff; }
+  /* Punktestand */
+  .stand { list-style:none; margin:16px 0 0; padding:0; border-top:1.5px solid var(--linie); }
+  .stand li { display:flex; align-items:center; gap:12px; padding:10px 4px; border-bottom:1.5px solid var(--linie); }
+  .stand .n { flex:1; min-width:0; overflow-wrap:anywhere; } .stand .dran { font-weight:800; color:var(--f); }
+  .stand .k { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .muenzen { display:flex; gap:3px; } .muenzen i { width:12px; height:12px; border-radius:50%; border:1.5px solid #a87a12; } .muenzen i.v { background:#e0ad35; }
+  #msg { min-height:1.4em; margin:0 0 6px; font-weight:600; color:#9b1c3c; }
+  dialog { border:0; padding:0; width:100%; max-width:460px; height:100%; max-height:100%; margin:0 auto; background:var(--bg); color:var(--ink); }
+  .regeln { padding:14px 16px 32px; } .regeln ul { margin:0 0 12px; padding-left:22px; } .regeln li { margin-bottom:6px; }
 </style>
 </head>
 <body>
-<h1>Zeitreise</h1>
-
-<div id="scan">
-  <div id="reader"></div>
-  <div style="text-align:center"><button class="primary" id="startCam">Karte scannen</button></div>
-  <div id="manual">Karte: <input id="num" type="text" placeholder="N042" autocapitalize="characters" autocomplete="off"><button class="ghost" id="go">OK</button></div>
+<div id="app">
+  <header>
+    <span class="logo">INDOVINANNO</span>
+    <span class="tools">
+      <button id="regelnBtn"></button>
+      <select id="sprache"><option value="de">DE</option><option value="it">IT</option><option value="en">EN</option></select>
+    </span>
+  </header>
+  <main>
+    <div id="kopf"></div>
+    <div id="reader" hidden></div>
+    <div id="msg" role="status"></div>
+    <div id="inhalt"></div>
+  </main>
 </div>
-
-<div id="card">
-  <button class="primary" id="play">▶</button>
-  <div class="bar"><div id="progress"></div></div>
-  <div>
-    <button class="ghost" id="showBtn">Auflösen</button>
-    <button class="ghost" id="next">Nächste Karte</button>
-  </div>
-  <div id="reveal"><div class="year"></div><div class="title"></div><div class="artist"></div>
-    <div class="links">
-      <a class="am" id="appleLink" target="_blank" rel="noopener">Apple Music</a>
-      <a class="sp" id="spotifyLink" target="_blank" rel="noopener">Spotify</a>
-    </div>
-  </div>
-</div>
-<div id="msg"></div>
+<dialog id="regeln"></dialog>
 
 <script>
-let songs = [], current = null, scanner = null;
-const audio = new Audio();
+const MAX_SPIELER = 10, MAX_GETTONI = 5, START_GETTONI = 2, KAUFPREIS = 3, MAX_FEHLER = 5;
+const FARBEN = { N: '#0b5c6b', S: '#9b1c3c', L: '#4b2e83' }; // wie in karten.html
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-fetch('songs.json').then(r => r.json()).then(s => songs = s);
+/* ---------- Texte ---------- */
+const TEXTE = {
+de: {
+  regeln:'Regeln', sprache:'Sprache', schliessen:'Schließen', neuesSpiel:'Neues Spiel', gegen:'Gegeneinander', zusammen:'Gemeinsam',
+  gegenInfo:'Jeder baut einen eigenen Zeitstrahl.', zusammenInfo:`Alle bauen zusammen einen Zeitstrahl. Beim ${MAX_FEHLER}. Fehler ist das Spiel verloren.`,
+  werSpielt:'Wer spielt mit?', spielerN:n=>`Spieler ${n}`, spielerDazu:'Spieler hinzufügen', entfernen:n=>`Spieler ${n} entfernen`,
+  teams:'Ab 7 Namen wird die Wartezeit lang. Bildet am besten Teams und gebt Teamnamen ein.',
+  zielFrage:'Karten zum Sieg', zielInfo:'Die Startkarte zählt mit.', weniger:'Weniger Karten', mehr:'Mehr Karten', mitGettoni:'Mit Gettoni spielen',
+  starten:'Spiel starten', nurMusik:'Nur Musik, ohne Punkte', vorbereitung:'Vorbereitung',
+  vorbGegen:'Mischt die Karten und legt den Stapel mit dem QR-Code nach oben hin. Jeder zieht eine Startkarte und legt sie mit dem Jahr nach oben vor sich.',
+  vorbZusammen:'Mischt die Karten und legt den Stapel mit dem QR-Code nach oben hin. Legt eine Startkarte mit dem Jahr nach oben in die Mitte.',
+  vorbGettoni:`Jeder startet mit ${START_GETTONI} Gettoni. Die App zählt sie mit.`, beginnt:n=>`${n} beginnt.`, los:"Los geht's",
+  dran:n=>`${n} ist dran`, ziehen:'Zieh die oberste Karte, ohne sie umzudrehen, und scanne den QR-Code.', scannen:'Karte scannen', karteNr:'Kartennummer', ok:'OK',
+  kaufen:`Karte ohne Raten nehmen (${KAUFPREIS} Gettoni)`, rueck:'Rückgängig', beenden:'Spiel beenden', zurueck:'Zurück',
+  hoeren:'Musik hören', legGegen:n=>`${n}: Leg die Karte an die richtige Stelle in deinen Zeitstrahl.`, legZusammen:n=>`Beratet euch. ${n} legt die Karte in den Zeitstrahl.`,
+  bonusInfo:'Nenne Titel und Interpret für ein Gettone extra.', altFrage:'Alt! Wer tippt auf eine andere Stelle?', altInfo:'Kostet 1 Gettone. Nur eine Person pro Song.',
+  aufloesen:'Auflösen', skip:'Song überspringen (1 Gettone)', play:'Abspielen', pause:'Pause',
+  umdrehen:'Dreht die Karte um und prüft, ob sie richtig liegt.', gewusst:n=>`${n} wusste Titel und Interpret (+1 Gettone)`,
+  frage:'Wer lag richtig?', frageZusammen:'Liegt die Karte richtig?', richtig:'Richtig', falsch:'Falsch', keiner:'Niemand', liegt:n=>`${n} liegt richtig`, liegtFalsch:n=>`${n} liegt falsch`, naechste:'Nächste Karte',
+  mGewonnen:n=>`${n} bekommt die Karte.`, mFalsch:'Leider falsch. Die Karte kommt weg.', mRichtig:'Richtig! Die Karte bleibt liegen.', mSkip:'Übersprungen. Zieh eine neue Karte.',
+  mKauf:n=>`${n}: Nimm die oberste Karte, dreh sie um und leg sie richtig ein. Danach spielst du normal weiter.`,
+  karten:(a,b)=>`${a} von ${b} Karten`, fehler:(a,b)=>`${a} von ${b} Fehlern`, gettoni:n=>`${n} Gettoni`, unser:'Unser Zeitstrahl',
+  sieg:n=>`${n} gewinnt!`, gleichstand:n=>`Gleichstand: ${n}`, geschafft:'Geschafft!', verloren:'Leider verloren', ende:'Spiel beendet', nochmal:'Nochmal mit denselben Spielern', aendern:'Neues Spiel einrichten',
+  nichtGefunden:c=>`Karte ${c} nicht gefunden`, schon:c=>`Karte ${c} war in diesem Spiel schon dran.`, keineKamera:'Kamera nicht verfügbar. Tipp die Kartennummer ein.', keineProbe:'Hörprobe nicht verfügbar', keineListe:'Songliste nicht geladen. Prüf die Internetverbindung.',
+  regelText:[
+    ['Ziel',['Hört Songs und legt sie nach Erscheinungsjahr in die richtige Reihenfolge. Wer zuerst die gewählte Zahl an Karten hat, gewinnt. Die Startkarte zählt mit.']],
+    ['Ein Zug',['Zieh die oberste Karte, ohne sie umzudrehen, und scanne sie.','Hör den Song, so oft du willst.','Leg die Karte in deinen Zeitstrahl: davor, dazwischen oder danach.','Dreh sie um. Liegt sie richtig, bleibt sie. Sonst kommt sie weg.']],
+    ['Gleiches Jahr',['Haben zwei Karten dasselbe Jahr, sind beide Reihenfolgen richtig.']],
+    ['Gettoni',[`Jeder startet mit ${START_GETTONI} Gettoni und kann höchstens ${MAX_GETTONI} haben.`,'+1: Du bist dran und nennst Titel und Interpret.','-1: Du überspringst den Song und ziehst eine neue Karte.','-1: Du rufst "Alt!", bevor die Karte umgedreht wird, und tippst auf eine andere Stelle. Liegt die Person am Zug falsch und du richtig, bekommst du die Karte. Pro Song kann das nur eine Person.',`-${KAUFPREIS}: Du nimmst am Anfang deines Zugs eine Karte ohne Raten und spielst dann normal weiter.`]],
+    ['Gemeinsam',[`Alle bauen zusammen einen Zeitstrahl, ohne Gettoni. Reihum legt eine Person die Karte, alle dürfen mitreden. Beim ${MAX_FEHLER}. Fehler ist das Spiel verloren.`]],
+    ['Wie viele Spieler?',['Am besten 2 bis 6 Spieler. Bei mehr Leuten spielt ihr in Teams.']]]
+},
+it: {
+  regeln:'Regole', sprache:'Lingua', schliessen:'Chiudi', neuesSpiel:'Nuova partita', gegen:'Sfida', zusammen:'Insieme',
+  gegenInfo:'Ognuno costruisce la propria linea del tempo.', zusammenInfo:`Tutti costruiscono insieme una linea del tempo. Al ${MAX_FEHLER}º errore la partita è persa.`,
+  werSpielt:'Chi gioca?', spielerN:n=>`Giocatore ${n}`, spielerDazu:'Aggiungi giocatore', entfernen:n=>`Rimuovi giocatore ${n}`,
+  teams:"Da 7 nomi in su l'attesa diventa lunga. Meglio formare squadre e inserire i loro nomi.",
+  zielFrage:'Carte per vincere', zielInfo:'La carta iniziale conta.', weniger:'Meno carte', mehr:'Più carte', mitGettoni:'Gioca con i gettoni',
+  starten:'Inizia la partita', nurMusik:'Solo musica, senza punti', vorbereitung:'Preparazione',
+  vorbGegen:"Mescolate le carte e mettete il mazzo con il codice QR verso l'alto. Ognuno pesca una carta iniziale e la mette davanti a sé con l'anno visibile.",
+  vorbZusammen:"Mescolate le carte e mettete il mazzo con il codice QR verso l'alto. Mettete al centro una carta iniziale con l'anno visibile.",
+  vorbGettoni:`Ognuno inizia con ${START_GETTONI} gettoni. Li conta l'app.`, beginnt:n=>`Inizia ${n}.`, los:'Si parte',
+  dran:n=>`Tocca a ${n}`, ziehen:'Pesca la prima carta senza girarla e scansiona il codice QR.', scannen:'Scansiona la carta', karteNr:'Numero della carta', ok:'OK',
+  kaufen:`Prendi una carta senza indovinare (${KAUFPREIS} gettoni)`, rueck:'Annulla ultima mossa', beenden:'Termina partita', zurueck:'Indietro',
+  hoeren:'Ascolta la musica', legGegen:n=>`${n}: metti la carta al posto giusto nella tua linea del tempo.`, legZusammen:n=>`Decidete insieme. ${n} mette la carta nella linea del tempo.`,
+  bonusInfo:"Di' titolo e interprete per un gettone in più.", altFrage:'Alt! Chi sceglie un altro posto?', altInfo:'Costa 1 gettone. Solo una persona per canzone.',
+  aufloesen:'Mostra la soluzione', skip:'Salta la canzone (1 gettone)', play:'Riproduci', pause:'Pausa',
+  umdrehen:'Girate la carta e controllate se è al posto giusto.', gewusst:n=>`${n} sapeva titolo e interprete (+1 gettone)`,
+  frage:'Chi ha indovinato?', frageZusammen:'La carta è al posto giusto?', richtig:'Giusto', falsch:'Sbagliato', keiner:'Nessuno', liegt:n=>`${n} ha indovinato`, liegtFalsch:n=>`${n} ha sbagliato`, naechste:'Prossima carta',
+  mGewonnen:n=>`${n} prende la carta.`, mFalsch:'Purtroppo è sbagliato. La carta si scarta.', mRichtig:'Giusto! La carta resta.', mSkip:'Canzone saltata. Pesca una nuova carta.',
+  mKauf:n=>`${n}: prendi la prima carta, girala e mettila al posto giusto. Poi gioca normalmente.`,
+  karten:(a,b)=>`${a} carte su ${b}`, fehler:(a,b)=>`${a} errori su ${b}`, gettoni:n=>`${n} gettoni`, unser:'La nostra linea del tempo',
+  sieg:n=>`Vince ${n}!`, gleichstand:n=>`Parità: ${n}`, geschafft:'Ce l\'avete fatta!', verloren:'Partita persa', ende:'Partita terminata', nochmal:'Ancora con gli stessi giocatori', aendern:'Prepara una nuova partita',
+  nichtGefunden:c=>`Carta ${c} non trovata`, schon:c=>`La carta ${c} è già uscita in questa partita.`, keineKamera:'Fotocamera non disponibile. Scrivi il numero della carta.', keineProbe:'Anteprima non disponibile', keineListe:'Elenco delle canzoni non caricato. Controlla la connessione.',
+  regelText:[
+    ['Obiettivo',["Ascoltate le canzoni e mettetele in ordine secondo l'anno di uscita. Vince chi arriva per primo al numero di carte scelto. La carta iniziale conta."]],
+    ['Un turno',['Pesca la prima carta senza girarla e scansionala.','Ascolta la canzone quante volte vuoi.','Metti la carta nella tua linea del tempo: prima, in mezzo o dopo.','Girala. Se è al posto giusto resta, altrimenti si scarta.']],
+    ['Stesso anno',["Se due carte hanno lo stesso anno, vanno bene entrambi gli ordini."]],
+    ['Gettoni',[`Ognuno inizia con ${START_GETTONI} gettoni e può averne al massimo ${MAX_GETTONI}.`,"+1: è il tuo turno e dici titolo e interprete.",'-1: salti la canzone e peschi una nuova carta.','-1: gridi "Alt!" prima che la carta venga girata e scegli un altro posto. Se chi è di turno sbaglia e tu hai ragione, la carta è tua. Può farlo solo una persona per canzone.',`-${KAUFPREIS}: all'inizio del turno prendi una carta senza indovinare, poi giochi normalmente.`]],
+    ['Insieme',[`Tutti costruiscono una sola linea del tempo, senza gettoni. A turno una persona mette la carta e tutti possono dare consigli. Al ${MAX_FEHLER}º errore la partita è persa.`]],
+    ['Quanti giocatori?',['Meglio da 2 a 6 giocatori. Se siete di più, giocate a squadre.']]]
+},
+en: {
+  regeln:'Rules', sprache:'Language', schliessen:'Close', neuesSpiel:'New game', gegen:'Versus', zusammen:'Together',
+  gegenInfo:'Everyone builds their own timeline.', zusammenInfo:`Everyone builds one timeline together. Mistake number ${MAX_FEHLER} loses the game.`,
+  werSpielt:"Who's playing?", spielerN:n=>`Player ${n}`, spielerDazu:'Add player', entfernen:n=>`Remove player ${n}`,
+  teams:'With 7 or more names, the wait between turns gets long. Form teams and enter team names instead.',
+  zielFrage:'Cards to win', zielInfo:'The starting card counts.', weniger:'Fewer cards', mehr:'More cards', mitGettoni:'Play with gettoni (tokens)',
+  starten:'Start game', nurMusik:'Just music, no score', vorbereitung:'Setup',
+  vorbGegen:'Shuffle the cards and place the pile with the QR codes facing up. Everyone draws a starting card and puts it in front of them with the year facing up.',
+  vorbZusammen:'Shuffle the cards and place the pile with the QR codes facing up. Put one starting card in the middle with the year facing up.',
+  vorbGettoni:`Everyone starts with ${START_GETTONI} gettoni. The app keeps count.`, beginnt:n=>`${n} goes first.`, los:"Let's go",
+  dran:n=>`${n}'s turn`, ziehen:'Draw the top card without turning it over and scan the QR code.', scannen:'Scan card', karteNr:'Card number', ok:'OK',
+  kaufen:`Take a card without guessing (${KAUFPREIS} gettoni)`, rueck:'Undo', beenden:'End game', zurueck:'Back',
+  hoeren:'Listen to the music', legGegen:n=>`${n}: put the card in the right place in your timeline.`, legZusammen:n=>`Decide together. ${n} puts the card in the timeline.`,
+  bonusInfo:'Name the title and artist for an extra gettone.', altFrage:'Alt! Who picks a different place?', altInfo:'Costs 1 gettone. Only one person per song.',
+  aufloesen:'Show answer', skip:'Skip song (1 gettone)', play:'Play', pause:'Pause',
+  umdrehen:'Turn the card over and check whether it is in the right place.', gewusst:n=>`${n} knew the title and artist (+1 gettone)`,
+  frage:'Who was right?', frageZusammen:'Is the card in the right place?', richtig:'Right', falsch:'Wrong', keiner:'Nobody', liegt:n=>`${n} was right`, liegtFalsch:n=>`${n} was wrong`, naechste:'Next card',
+  mGewonnen:n=>`${n} gets the card.`, mFalsch:'Sorry, wrong. Discard the card.', mRichtig:'Right! The card stays.', mSkip:'Skipped. Draw a new card.',
+  mKauf:n=>`${n}: take the top card, turn it over and put it in the right place. Then play your turn as usual.`,
+  karten:(a,b)=>`${a} of ${b} cards`, fehler:(a,b)=>`${a} of ${b} mistakes`, gettoni:n=>`${n} gettoni`, unser:'Our timeline',
+  sieg:n=>`${n} wins!`, gleichstand:n=>`Tie: ${n}`, geschafft:'You did it!', verloren:'Game lost', ende:'Game ended', nochmal:'Play again with the same players', aendern:'Set up a new game',
+  nichtGefunden:c=>`Card ${c} not found`, schon:c=>`Card ${c} has already come up in this game.`, keineKamera:'Camera not available. Type in the card number.', keineProbe:'Preview not available', keineListe:'Song list not loaded. Check your internet connection.',
+  regelText:[
+    ['Goal',['Listen to songs and put them in order by release year. The first to reach the chosen number of cards wins. The starting card counts.']],
+    ['Your turn',['Draw the top card without turning it over and scan it.','Listen to the song as often as you like.','Put the card in your timeline: before, between or after.','Turn it over. If it is in the right place, it stays. If not, discard it.']],
+    ['Same year',['If two cards have the same year, either order is right.']],
+    ['Gettoni (tokens)',[`Everyone starts with ${START_GETTONI} gettoni and can hold up to ${MAX_GETTONI}.`,'+1: On your turn, you name the title and artist.','-1: You skip the song and draw a new card.','-1: You call "Alt!" before the card is turned over and pick a different place. If the player whose turn it is was wrong and you are right, you get the card. Only one person can do this per song.',`-${KAUFPREIS}: At the start of your turn, you take a card without guessing, then play as usual.`]],
+    ['Together',[`Everyone builds one timeline, without gettoni. Players take turns placing the card, and everyone can give advice. Mistake number ${MAX_FEHLER} loses the game.`]],
+    ['How many players?',['Best with 2 to 6 players. With more people, play in teams.']]]
+}};
 
-function openCard(text) {
-  // Kartencode: Spielkürzel + Nummer, z. B. N042. Ohne Kürzel gilt N, führende Nullen sind egal.
-  const m = String(text).toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]*)0*(\d+)$/);
-  const song = m && songs.find(s => s.deck === (m[1] || 'N') && s.nr === +m[2]);
-  if (!song) { $('msg').textContent = 'Karte ' + text + ' nicht gefunden'; return; }
-  current = song;
-  stopCam();
-  audio.src = song.preview;
-  refreshPreview(song);
-  $('scan').style.display = 'none';
-  $('card').style.display = 'block';
-  $('reveal').style.display = 'none';
-  $('msg').textContent = 'Karte ' + song.code;
-  $('play').textContent = '▶';
+/* ---------- Zustand ---------- */
+const lies = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const merke = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let lang = lies('ind.lang', (navigator.language || 'de').slice(0, 2)); if (!TEXTE[lang]) lang = 'de';
+const t = (k, ...a) => { const v = TEXTE[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+// ziel: null = Vorschlag nach Spielerzahl
+let cfg = lies('ind.cfg', { modus:'gegen', namen:['', ''], ziel:null, gettoni:true });
+let S = lies('ind.spiel', { phase:'setup' });
+let verlauf = lies('ind.verlauf', []);
+let songs = [], current = null, kameraErlaubt = false;
+
+const speichern = () => { merke('ind.cfg', cfg); merke('ind.spiel', S); merke('ind.verlauf', verlauf); };
+const zielVon = () => cfg.ziel || (cfg.modus === 'zusammen' || cfg.namen.length <= 4 ? 10 : cfg.namen.length <= 6 ? 7 : 5);
+const merkeSchritt = () => { verlauf.push(JSON.stringify(S)); verlauf = verlauf.slice(-20); };
+const spieler = () => S.spieler[S.dran];
+const mitGettoni = () => S.modus === 'gegen' && S.gettoni;
+
+function gehe(phase) { S.phase = phase; meldung(''); render(); window.scrollTo(0, 0); }
+function meldung(s) { $('msg').textContent = s; }
+
+function spielStart(modus) {
+  S = { phase: modus === 'frei' ? 'zug' : 'start', modus, ziel: zielVon(), gettoni: cfg.gettoni, dran: 0, karten: 1, fehler: 0,
+        gespielt: [], karte: null, alt: null, gewusst: false, info: null,
+        spieler: modus === 'frei' ? [] : cfg.namen.map((n, i) => ({ name: n.trim() || t('spielerN', i + 1), karten: 1, gettoni: START_GETTONI })) };
+  verlauf = [];
+  gehe(S.phase);
+}
+function naechsterZug(info) {
+  audio.pause();
+  if (S.spieler.length) S.dran = (S.dran + 1) % S.spieler.length;
+  Object.assign(S, { karte: null, alt: null, gewusst: false, info });
+  gehe('zug');
+}
+function werte(wer) { // Index des Spielers, der die Karte bekommt, oder -1
+  merkeSchritt();
+  if (S.modus === 'zusammen') {
+    if (wer >= 0) S.karten++; else S.fehler++;
+    if (S.karten >= S.ziel || S.fehler >= MAX_FEHLER) { audio.pause(); return gehe('ende'); }
+    return naechsterZug([wer >= 0 ? 'mRichtig' : 'mFalsch']);
+  }
+  if (mitGettoni()) {
+    if (S.alt !== null) S.spieler[S.alt].gettoni--;
+    if (S.gewusst) spieler().gettoni = Math.min(MAX_GETTONI, spieler().gettoni + 1);
+  }
+  if (wer >= 0 && ++S.spieler[wer].karten >= S.ziel) { audio.pause(); return gehe('ende'); }
+  naechsterZug(wer >= 0 ? ['mGewonnen', S.spieler[wer].name] : ['mFalsch']);
 }
 
-// Apple ändert Hörproben-Adressen gelegentlich: aktuelle Adresse abfragen, gespeicherte als Rückfall
+const AKTION = {
+  modus: v => { cfg.modus = v; if (v === 'gegen') while (cfg.namen.length < 2) cfg.namen.push(''); render(); },
+  dazu: () => { cfg.namen.push(''); render(); const f = document.querySelectorAll('.name input'); f[f.length - 1].focus(); },
+  weg: v => { cfg.namen.splice(+v, 1); render(); },
+  ziel: v => { cfg.ziel = Math.max(3, Math.min(20, zielVon() + +v)); render(); },
+  starten: () => spielStart(cfg.modus),
+  frei: () => spielStart('frei'),
+  los: () => gehe('zug'),
+  setup: () => { S = { phase:'setup' }; verlauf = []; gehe('setup'); },
+  scannen: () => { kameraErlaubt = true; kameraAn(); },
+  nummer: () => { if ($('num').value.trim()) oeffneKarte($('num').value); },
+  kaufen: () => {
+    merkeSchritt(); const p = spieler(); p.gettoni -= KAUFPREIS; p.karten++;
+    if (p.karten >= S.ziel) return gehe('ende');
+    S.info = ['mKauf', p.name]; gehe('zug');
+  },
+  play: () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); },
+  skip: () => { merkeSchritt(); audio.pause(); spieler().gettoni--; Object.assign(S, { karte: null, alt: null, info: ['mSkip'] }); gehe('zug'); },
+  alt: v => { S.alt = S.alt === +v ? null : +v; render(); },
+  aufloesen: () => gehe('loesung'),
+  gewusst: () => { S.gewusst = !S.gewusst; render(); },
+  werte: v => werte(+v),
+  weiter: () => naechsterZug(null),
+  zurueck: () => { audio.pause(); S.gespielt.pop(); Object.assign(S, { karte: null, alt: null, gewusst: false }); gehe('zug'); },
+  undo: () => { audio.pause(); S = JSON.parse(verlauf.pop()); gehe(S.phase); },
+  beenden: () => { merkeSchritt(); S.abbruch = true; gehe('ende'); },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) AKTION[b.dataset.a](b.dataset.v); });
+document.addEventListener('input', e => {
+  if (e.target.dataset.name) { cfg.namen[+e.target.dataset.name] = e.target.value; speichern(); }
+  if (e.target.id === 'gettoni') { cfg.gettoni = e.target.checked; speichern(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'num') AKTION.nummer();
+  else if (e.target.dataset.name) {
+    const f = [...document.querySelectorAll('.name input')], n = f[f.indexOf(e.target) + 1];
+    if (n) n.focus(); else if (cfg.namen.length < MAX_SPIELER && e.target.value.trim()) AKTION.dazu();
+  }
+});
+
+/* ---------- Schallplatte, Maße wie auf den Karten (50 × 50) ---------- */
+const pt = (r, g) => [25 + r * Math.cos(g * Math.PI / 180), 25 + r * Math.sin(g * Math.PI / 180)];
+const ring = (r, w) => `<circle cx="25" cy="25" r="${r}" fill="none" stroke="var(--f)" stroke-width="${w}"/>`;
+const glanz = (i, a, b) => `<path d="M${pt(i, a)}L${pt(22.9, a)}A22.9 22.9 0 0 1 ${pt(22.9, b)}L${pt(i, b)}A${i} ${i} 0 0 0 ${pt(i, a)}Z" fill="#fff" opacity=".72"/>`;
+const bogen = (id, r, text, oben) => `<path id="${id}" d="M${pt(r, 180)}A${r} ${r} 0 0 ${oben ? 1 : 0} ${pt(r, 0)}" fill="none"/>`
+  + `<text font-size="2" font-weight="700" letter-spacing=".3" fill="var(--f)" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${esc(text)}</textPath></text>`;
+const ARM = `<g class="arm"><path d="M45.8 4.6L46.6 26L42.6 34.5" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M45.8 4.6L46.6 26L42.6 34.5" stroke="var(--f)" stroke-width=".9" fill="none" stroke-linejoin="round"/>`
+  + `<path d="M43.3 33L41.9 36" stroke="#fff" stroke-width="3.6"/><path d="M43.2 33.2L42 35.8" stroke="var(--f)" stroke-width="2.1"/></g>`
+  + `<circle cx="45.8" cy="4.6" r="2.5" fill="#fff" stroke="var(--f)" stroke-width=".7"/><circle cx="45.8" cy="4.6" r="1" fill="var(--f)"/>`;
+const plattenSvg = (oben, mitte) => `<svg viewBox="0 0 50 50" aria-hidden="true"><g class="dreh"><circle cx="25" cy="25" r="23.4" fill="#fff"/>`
+  + [18.9, 19.35, 19.8, 20.25, 21.15, 21.6, 22.05, 22.5].map(r => ring(r, .22)).join('') + glanz(18.5, -62, -38) + glanz(18.5, 118, 142) + ring(23.4, .7) + ring(18.1, .45)
+  + bogen('bo', 14.8, oben, true) + bogen('bu', 17, 'INDOVINANNO', false) + `</g>${mitte}${ARM}</svg>`;
+const SYMBOL = '<circle cx="25" cy="25" r="8.5" fill="var(--f)"/><path id="sPlay" d="M22.6 20.6v8.8l7-4.4z" fill="#fff"/><path id="sPause" d="M21.8 21h2.3v8h-2.3zM25.9 21h2.3v8h-2.3z" fill="#fff"/>';
+
+// Schrift verkleinern, bis alle Zeilen ins runde Label passen
+function labelEinpassen() {
+  const p = document.querySelector('.platte'), x = p && p.querySelector('.txt');
+  if (!x) return;
+  const passt = () => {
+    const b = p.getBoundingClientRect(), mm = b.width / 50, cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    return [...x.children].flatMap(e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; })
+      .every(r => r.top >= cy - 14 * mm && r.bottom <= cy + 14 * mm && [r.left, r.right].every(a => [r.top, r.bottom].every(c => Math.hypot(a - cx, c - cy) <= 17.3 * mm)));
+  };
+  let px = 19; x.style.fontSize = px + 'px';
+  while (!passt() && px > 10) x.style.fontSize = (px -= .5) + 'px';
+}
+
+/* ---------- Anzeige ---------- */
+const btn = (a, text, voll, v = '') => `<button class="btn ${voll ? 'voll' : ''}" data-a="${a}" data-v="${v}">${esc(text)}</button>`;
+const link = (a, text) => `<button class="link" data-a="${a}">${esc(text)}</button>`;
+const kopf = (h, ...p) => `<h1>${esc(h)}</h1>` + p.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+const muenzen = n => `<span class="muenzen" role="img" aria-label="${esc(t('gettoni', n))}">${Array.from({ length: MAX_GETTONI }, (_, i) => `<i class="${i < n ? 'v' : ''}"></i>`).join('')}</span>`;
+function stand() {
+  if (S.modus === 'frei') return '';
+  if (S.modus === 'zusammen') return `<ul class="stand"><li><span class="n">${esc(t('unser'))}</span><span class="k">${esc(t('karten', S.karten, S.ziel))}</span></li><li><span class="n"></span><span class="k">${esc(t('fehler', S.fehler, MAX_FEHLER))}</span></li></ul>`;
+  let l = S.spieler.map((p, i) => ({ ...p, i }));
+  if (S.phase === 'ende') l.sort((a, b) => b.karten - a.karten);
+  return `<ul class="stand">${l.map(p => `<li class="${S.phase !== 'ende' && p.i === S.dran ? 'dran' : ''}"><span class="n">${esc(p.name)}</span>${S.gettoni ? muenzen(p.gettoni) : ''}<span class="k">${esc(t('karten', p.karten, S.ziel))}</span></li>`).join('')}</ul>`;
+}
+
+const SEITE = {
+  setup() {
+    const min = cfg.modus === 'gegen' ? 2 : 1, n = cfg.namen.length, w = m => `<button data-a="modus" data-v="${m}" aria-pressed="${cfg.modus === m}">${esc(t(m))}</button>`;
+    return [kopf(t('neuesSpiel')), `<div class="wahl">${w('gegen')}${w('zusammen')}</div><p class="klein" style="margin-top:8px">${esc(t(cfg.modus + 'Info'))}</p>
+      <h2>${esc(t('werSpielt'))}</h2>
+      ${cfg.namen.map((x, i) => `<div class="name"><input type="text" data-name="${i}" value="${esc(x)}" placeholder="${esc(t('spielerN', i + 1))}" aria-label="${esc(t('spielerN', i + 1))}" maxlength="20" autocomplete="off">${n > min ? `<button class="rund" data-a="weg" data-v="${i}" aria-label="${esc(t('entfernen', i + 1))}">×</button>` : ''}</div>`).join('')}
+      ${n < MAX_SPIELER ? btn('dazu', '+ ' + t('spielerDazu')) : ''}
+      ${n > 6 ? `<div class="hinweis klein">${esc(t('teams'))}</div>` : ''}
+      <div class="zeile" style="margin:18px 0 8px"><div><b>${esc(t('zielFrage'))}</b><div class="klein">${esc(t('zielInfo'))}</div></div>
+        <div class="stepper"><button class="rund" data-a="ziel" data-v="-1" aria-label="${esc(t('weniger'))}" ${zielVon() <= 3 ? 'disabled' : ''}>−</button><b>${zielVon()}</b><button class="rund" data-a="ziel" data-v="1" aria-label="${esc(t('mehr'))}" ${zielVon() >= 20 ? 'disabled' : ''}>+</button></div></div>
+      ${cfg.modus === 'gegen' ? `<label class="check"><input type="checkbox" id="gettoni" ${cfg.gettoni ? 'checked' : ''}>${esc(t('mitGettoni'))}</label>` : ''}
+      <div style="height:14px"></div>${btn('starten', t('starten'), true)}<div class="fuss">${link('frei', t('nurMusik'))}</div>`];
+  },
+  start() {
+    return [kopf(t('vorbereitung'), t(S.modus === 'gegen' ? 'vorbGegen' : 'vorbZusammen'), mitGettoni() && t('vorbGettoni'), t('beginnt', spieler().name)), btn('los', t('los'), true) + `<div class="fuss">${link('setup', t('zurueck'))}</div>`];
+  },
+  zug() {
+    const frei = S.modus === 'frei';
+    return [(S.info ? `<div class="hinweis">${esc(t(...S.info))}</div>` : '') + kopf(frei ? t('hoeren') : t('dran', spieler().name), t('ziehen')),
+      `<div id="scanBtn">${btn('scannen', t('scannen'), true)}</div>
+      <div class="nummer"><input type="text" id="num" placeholder="N042" aria-label="${esc(t('karteNr'))}" autocapitalize="characters" autocomplete="off">${btn('nummer', t('ok'))}</div>
+      ${!frei && mitGettoni() && spieler().gettoni >= KAUFPREIS ? btn('kaufen', t('kaufen')) : ''}${stand()}
+      <div class="fuss">${verlauf.length ? link('undo', t('rueck')) : ''}${frei ? link('setup', t('neuesSpiel')) : link('beenden', t('beenden'))}</div>`];
+  },
+  hoeren() {
+    const frei = S.modus === 'frei', g = mitGettoni(), andere = g ? S.spieler.map((p, i) => ({ ...p, i })).filter(p => p.i !== S.dran && p.gettoni > 0) : [];
+    return [kopf(t('hoeren')), `<button class="platte" data-a="play">${plattenSvg('45 GIRI', SYMBOL)}</button>
+      ${frei ? '' : `<p>${esc(t(S.modus === 'gegen' ? 'legGegen' : 'legZusammen', spieler().name))} ${g ? esc(t('bonusInfo')) : ''}</p>`}
+      ${andere.length ? `<h2>${esc(t('altFrage'))}</h2><p class="klein">${esc(t('altInfo'))}</p><div class="chips">${andere.map(p => `<button data-a="alt" data-v="${p.i}" aria-pressed="${S.alt === p.i}">${esc(p.name)}</button>`).join('')}</div>` : ''}
+      ${btn('aufloesen', t('aufloesen'), true)}${g && spieler().gettoni > 0 && S.alt === null ? btn('skip', t('skip')) : ''}
+      <div class="fuss">${link('zurueck', t('zurueck'))}</div>`];
+  },
+  loesung() {
+    const s = current, q = encodeURIComponent(s.title + ' ' + s.artist.split('/')[0].trim()), frei = S.modus === 'frei';
+    let unten;
+    if (frei) unten = btn('weiter', t('naechste'), true);
+    else {
+      unten = `<p>${esc(t('umdrehen'))}</p>` + (mitGettoni() ? `<label class="check" style="margin-bottom:10px"><input type="checkbox" data-a="gewusst" ${S.gewusst ? 'checked' : ''}>${esc(t('gewusst', spieler().name))}</label>` : '');
+      if (S.modus === 'zusammen') unten += `<h2>${esc(t('frageZusammen'))}</h2>` + btn('werte', t('richtig'), true, 0) + btn('werte', t('falsch'), false, -1);
+      else if (S.alt !== null) unten += `<h2>${esc(t('frage'))}</h2>` + btn('werte', spieler().name, true, S.dran) + btn('werte', S.spieler[S.alt].name + ' (Alt!)', false, S.alt) + btn('werte', t('keiner'), false, -1);
+      else unten += btn('werte', t('liegt', spieler().name), true, S.dran) + btn('werte', t('liegtFalsch', spieler().name), false, -1);
+    }
+    return ['', `<button class="platte" data-a="play">${plattenSvg(s.code, '')}<span class="txt"><div class="jahr">${esc(s.year)}</div><div class="titel">${esc(s.title)}</div><div class="wer">${esc(s.artist)}</div></span></button>
+      <div class="links"><a target="_blank" rel="noopener" href="${esc(s.apple || 'https://music.apple.com/it/search?term=' + q)}">Apple Music</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a></div>${unten}`];
+  },
+  ende() {
+    let h;
+    if (S.modus === 'zusammen') h = S.karten >= S.ziel ? t('geschafft') : S.fehler >= MAX_FEHLER ? t('verloren') : t('ende');
+    else { const m = Math.max(...S.spieler.map(p => p.karten)), g = S.spieler.filter(p => p.karten === m).map(p => p.name); h = g.length > 1 ? t('gleichstand', g.join(', ')) : t('sieg', g[0]); }
+    return [kopf(h), stand() + `<div style="height:20px"></div>${btn('starten', t('nochmal'), true)}${btn('setup', t('aendern'))}<div class="fuss">${verlauf.length ? link('undo', t('rueck')) : ''}</div>`];
+  }
+};
+
+function render() {
+  current = S.karte ? songs.find(s => s.code === S.karte) : null;
+  if (S.karte && !current) return; // Songliste lädt noch
+  document.documentElement.lang = lang;
+  document.documentElement.style.setProperty('--f', FARBEN[current ? current.deck : 'N'] || '#333');
+  $('regelnBtn').textContent = t('regeln'); $('sprache').value = lang; $('sprache').setAttribute('aria-label', t('sprache'));
+  if (current && audio.dataset.code !== current.code) { audio.dataset.code = current.code; audio.src = fresh[current.code] || current.preview; frischeProbe(current); }
+  if (S.phase !== 'zug') kameraAus();
+  const [k, i] = SEITE[S.phase]();
+  $('kopf').innerHTML = k; $('inhalt').innerHTML = i;
+  if (S.phase === 'zug') { if (kamera) $('scanBtn').hidden = true; else if (kameraErlaubt) kameraAn(); }
+  labelEinpassen(); zeigeWiedergabe(); speichern();
+}
+function zeigeRegeln() {
+  $('regeln').innerHTML = `<div class="regeln"><div class="zeile"><h1>${esc(t('regeln'))}</h1><button class="rund" id="zu" aria-label="${esc(t('schliessen'))}">×</button></div>`
+    + t('regelText').map(([h, l]) => `<h2>${esc(h)}</h2>` + (l.length > 1 ? `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(l[0])}</p>`)).join('') + `</div>`;
+  $('zu').onclick = () => $('regeln').close();
+  $('regeln').showModal(); $('regeln').scrollTop = 0;
+}
+$('regelnBtn').onclick = zeigeRegeln;
+$('sprache').onchange = e => { lang = e.target.value; merke('ind.lang', lang); meldung(''); render(); };
+window.addEventListener('resize', labelEinpassen);
+
+/* ---------- Musik ---------- */
+const audio = new Audio();
 const fresh = {};
-async function refreshPreview(song) {
+function zeigeWiedergabe() {
+  const p = document.querySelector('.platte'); if (!p) return;
+  const an = !audio.paused;
+  p.classList.toggle('laeuft', an);
+  p.setAttribute('aria-label', t(an ? 'pause' : 'play'));
+  if ($('sPlay')) { $('sPlay').style.display = an ? 'none' : ''; $('sPause').style.display = an ? '' : 'none'; }
+  // Tonarm: außen geparkt, wandert beim Abspielen nach innen
+  p.querySelector('.arm').style.transform = `rotate(${an || audio.currentTime > 0 && !audio.ended ? 5 * audio.currentTime / (audio.duration || 30) : -13}deg)`;
+}
+audio.onplay = audio.onpause = audio.onended = audio.ontimeupdate = zeigeWiedergabe;
+// Apple ändert Hörproben-Adressen gelegentlich: aktuelle Adresse abfragen, gespeicherte als Rückfall
+async function frischeProbe(song) {
   if (fresh[song.code]) return fresh[song.code];
   try {
     const r = await fetch('https://itunes.apple.com/lookup?country=it&id=' + song.appleId).then(r => r.json());
-    const t = r.results && r.results[0];
-    if (t && t.previewUrl) {
-      fresh[song.code] = t.previewUrl;
-      if (current === song && audio.paused && audio.currentTime === 0 && audio.src !== t.previewUrl) audio.src = t.previewUrl;
+    const x = r.results && r.results[0];
+    if (x && x.previewUrl) {
+      fresh[song.code] = x.previewUrl;
+      if (current === song && audio.paused && audio.currentTime === 0 && audio.src !== x.previewUrl) audio.src = x.previewUrl;
     }
   } catch (e) {}
   return fresh[song.code];
 }
 audio.onerror = async () => {
-  if (!current) return;
-  const url = await refreshPreview(current);
+  const song = current; if (!song) return;
+  const url = await frischeProbe(song);
+  if (current !== song) return;
   if (url && audio.src !== url) { audio.src = url; audio.play().catch(() => {}); }
-  else $('msg').textContent = 'Hörprobe nicht verfügbar';
+  else meldung(t('keineProbe'));
 };
 
-$('play').onclick = () => {
-  if (audio.paused) { audio.play().catch(e => $('msg').textContent = 'Abspielen fehlgeschlagen: ' + e.message); }
-  else audio.pause();
-};
-audio.onplay = () => $('play').textContent = '❚❚';
-audio.onpause = audio.onended = () => $('play').textContent = '▶';
-audio.ontimeupdate = () => $('progress').style.width = (100 * audio.currentTime / (audio.duration || 30)) + '%';
-
-$('showBtn').onclick = () => {
-  const r = $('reveal');
-  r.querySelector('.year').textContent = current.year;
-  r.querySelector('.title').textContent = current.title;
-  r.querySelector('.artist').textContent = current.artist;
-  const artist = current.artist.split('/')[0].trim();
-  $('appleLink').href = current.apple || 'https://music.apple.com/it/search?term=' + encodeURIComponent(current.title + ' ' + artist);
-  $('spotifyLink').href = 'https://open.spotify.com/search/' + encodeURIComponent(current.title + ' ' + artist);
-  r.style.display = 'block';
-};
-for (const a of document.querySelectorAll('.links a')) a.addEventListener('click', () => audio.pause());
-$('next').onclick = () => {
-  audio.pause(); current = null;
-  $('card').style.display = 'none'; $('scan').style.display = 'block'; $('msg').textContent = '';
-  startCam();
-};
-$('go').onclick = () => openCard($('num').value);
-$('num').onkeydown = e => { if (e.key === 'Enter') openCard($('num').value); };
-$('startCam').onclick = startCam;
-
-function startCam() {
-  $('startCam').style.display = 'none';
-  scanner = new Html5Qrcode('reader');
-  scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, text => openCard(text))
-    .catch(e => { $('msg').textContent = 'Kamera nicht verfügbar, Nummer eintippen'; $('startCam').style.display = ''; });
+/* ---------- Karten ---------- */
+const geladen = fetch('songs.json').then(r => r.json()).then(s => { songs = s; }).catch(() => {});
+async function oeffneKarte(text) {
+  await geladen;
+  if (S.phase !== 'zug') return;
+  if (!songs.length) return meldung(t('keineListe'));
+  // Kartencode: Spielkürzel + Nummer, z. B. N042. Ohne Kürzel gilt N, führende Nullen sind egal.
+  const m = String(text).toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]*)0*(\d+)$/);
+  const song = m && songs.find(s => s.deck === (m[1] || 'N') && s.nr === +m[2]);
+  if (!song) return meldung(t('nichtGefunden', String(text).slice(0, 20)));
+  const schon = S.gespielt.includes(song.code);
+  S.gespielt.push(song.code);
+  Object.assign(S, { karte: song.code, alt: null, gewusst: false, info: null });
+  audio.dataset.code = ''; // auch dieselbe Karte wieder von vorn
+  gehe('hoeren');
+  if (schon) meldung(t('schon', song.code));
 }
-function stopCam() {
-  if (scanner) { scanner.stop().catch(() => {}); scanner = null; }
+
+let kamera = null, kameraKette = Promise.resolve();
+function kameraAn() {
+  if (kamera) return;
+  const k = kamera = {};
+  $('reader').hidden = false; if ($('scanBtn')) $('scanBtn').hidden = true;
+  kameraKette = kameraKette.then(async () => {
+    if (kamera !== k) return;
+    try {
+      k.s = new Html5Qrcode('reader');
+      await k.s.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, text => { if (kamera === k) oeffneKarte(text); }, () => {});
+      if (kamera !== k) await k.s.stop();
+      else k.an = true;
+    } catch (e) {
+      if (kamera !== k) return;
+      kamera = null; kameraErlaubt = false; $('reader').hidden = true;
+      if ($('scanBtn')) $('scanBtn').hidden = false;
+      meldung(t('keineKamera'));
+    }
+  });
 }
+function kameraAus() {
+  const k = kamera; kamera = null; $('reader').hidden = true;
+  if (k && k.an) kameraKette = kameraKette.then(() => k.s.stop()).catch(() => {});
+}
+
+if (S.karte) geladen.then(() => { if (!songs.some(s => s.code === S.karte)) { S.karte = null; S.phase = 'zug'; } render(); });
+else render();
 </script>
 </body>
 </html>
