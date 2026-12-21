@@ -15,8 +15,9 @@
   .sheet { display:grid; grid-template-columns:repeat(4, 50mm); grid-auto-rows:50mm; }
   .c { box-sizing:border-box; width:50mm; height:50mm; position:relative; overflow:hidden; }
   .c svg { position:absolute; inset:0; width:50mm; height:50mm; }
-  /* Schnittlinien nur vorne: nach dieser Seite schneiden, dann fällt leichter Versatz beim Duplexdruck hinten nicht auf */
-  .front::after { content:''; position:absolute; inset:0; border:0.2mm dashed #bbb; }
+  /* Schnittkreuze nur vorne: nach dieser Seite schneiden, dann fällt leichter Versatz beim Duplexdruck hinten nicht auf */
+  .sheet { position:relative; }
+  .kreuze { position:absolute; left:0; top:0; width:200mm; height:250mm; overflow:visible; }
   .back { display:flex; align-items:center; justify-content:center; }
   .txt { position:relative; width:33mm; text-align:center; text-wrap:balance; font-size:9pt; }
   .year { font-size:24pt; font-weight:800; line-height:1; }
@@ -62,6 +63,10 @@
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
     return `<path transform="translate(${o} ${o}) scale(${size / n})" d="${d}" fill="${F}" shape-rendering="crispEdges"/>`;
   };
+  // kleines graues Kreuz (4 mm) an jeder Kartenecke
+  let kreuz = '';
+  for (let x = 0; x <= 200; x += 50) for (let y = 0; y <= 250; y += 50) kreuz += `M${x - 2} ${y}h4M${x} ${y - 2}v4`;
+  const kreuze = `<svg class="kreuze" viewBox="0 0 200 250"><path d="${kreuz}" stroke="#999" stroke-width=".1" fill="none"/></svg>`;
   const leer = '<div class="c"></div>';
   const vorne = s => s ? `<div class="c front"><svg viewBox="0 0 50 50">${platte}${qrCode(s.code, 23)}${bogen(14.8, '45 GIRI', true)}${bogen(17, 'INDOVINANNO', false)}</svg></div>` : leer;
   const hinten = s => s ? `<div class="c back"><svg viewBox="0 0 50 50">${platte}${bogen(14.8, s.code, true)}${bogen(17, 'INDOVINANNO', false)}</svg>`
@@ -91,7 +96,7 @@
       // Rückseiten zeilenweise gespiegelt: beim Duplexdruck über die lange Kante liegt jede Rückseite hinter ihrer Vorderseite
       let backs = '';
       for (let i = 0; i < PER_PAGE; i += COLS) backs += chunk.slice(i, i + COLS).reverse().map(hinten).join('');
-      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Vorderseite</div><div class="sheet">${chunk.map(vorne).join('')}</div></div>`;
+      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Vorderseite</div><div class="sheet">${chunk.map(vorne).join('')}${kreuze}</div></div>`;
       html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Rückseite</div><div class="sheet" style="transform:translate(${dx}mm,${dy}mm)">${backs}</div></div>`;
     }
     document.body.insertAdjacentHTML('afterbegin', html);
