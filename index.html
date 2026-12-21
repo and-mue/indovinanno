@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zeitreise</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  body { margin:0; font-family:-apple-system,system-ui,sans-serif; background:#1b1530; color:#fff;
+         min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px; box-sizing:border-box; }
+  h1 { margin:0 0 20px; font-size:28px; letter-spacing:1px; }
+  #reader { width:100%; max-width:360px; border-radius:16px; overflow:hidden; }
+  button { font:inherit; font-size:18px; border:0; border-radius:999px; padding:14px 28px; margin:8px; cursor:pointer; }
+  .primary { background:#ff4f8b; color:#fff; } .ghost { background:#ffffff22; color:#fff; }
+  #play { width:160px; height:160px; border-radius:50%; font-size:48px; }
+  #card { display:none; text-align:center; margin-top:16px; }
+  #reveal { display:none; margin-top:16px; background:#fff; color:#1b1530; border-radius:16px; padding:20px 28px; }
+  #reveal .year { font-size:56px; font-weight:800; } #reveal .artist { font-size:18px; opacity:.7; }
+  #manual { margin-top:20px; display:flex; gap:8px; align-items:center; }
+  #manual input { width:80px; font-size:18px; padding:10px; border-radius:10px; border:0; text-align:center; }
+  .bar { height:6px; background:#ffffff33; border-radius:3px; width:240px; margin:12px auto; overflow:hidden; }
+  .bar div { height:100%; width:0; background:#ff4f8b; }
+  #msg { opacity:.7; margin-top:12px; min-height:1.2em; }
+</style>
+</head>
+<body>
+<h1>Zeitreise</h1>
+
+<div id="scan">
+  <div id="reader"></div>
+  <div style="text-align:center"><button class="primary" id="startCam">Karte scannen</button></div>
+  <div id="manual">Nummer: <input id="num" type="number" min="1"><button class="ghost" id="go">OK</button></div>
+</div>
+
+<div id="card">
+  <button class="primary" id="play">▶</button>
+  <div class="bar"><div id="progress"></div></div>
+  <div>
+    <button class="ghost" id="showBtn">Auflösen</button>
+    <button class="ghost" id="next">Nächste Karte</button>
+  </div>
+  <div id="reveal"><div class="year"></div><div class="title"></div><div class="artist"></div></div>
+</div>
+<div id="msg"></div>
+
+<script>
+let songs = [], current = null, scanner = null;
+const audio = new Audio();
+const $ = id => document.getElementById(id);
+
+fetch('songs.json').then(r => r.json()).then(s => songs = s);
+
+function openCard(text) {
+  const n = parseInt(String(text).replace(/\D/g, ''), 10);
+  const song = songs.find(s => s.id === n);
+  if (!song) { $('msg').textContent = 'Karte ' + text + ' nicht gefunden'; return; }
+  current = song;
+  stopCam();
+  audio.src = song.preview;
+  $('scan').style.display = 'none';
+  $('card').style.display = 'block';
+  $('reveal').style.display = 'none';
+  $('msg').textContent = 'Karte ' + n;
+  $('play').textContent = '▶';
+}
+
+$('play').onclick = () => {
+  if (audio.paused) { audio.play().catch(e => $('msg').textContent = 'Abspielen fehlgeschlagen: ' + e.message); }
+  else audio.pause();
+};
+audio.onplay = () => $('play').textContent = '❚❚';
+audio.onpause = audio.onended = () => $('play').textContent = '▶';
+audio.ontimeupdate = () => $('progress').style.width = (100 * audio.currentTime / (audio.duration || 30)) + '%';
+
+$('showBtn').onclick = () => {
+  const r = $('reveal');
+  r.querySelector('.year').textContent = current.year;
+  r.querySelector('.title').textContent = current.title;
+  r.querySelector('.artist').textContent = current.artist;
+  r.style.display = 'block';
+};
+$('next').onclick = () => {
+  audio.pause(); current = null;
+  $('card').style.display = 'none'; $('scan').style.display = 'block'; $('msg').textContent = '';
+  startCam();
+};
+$('go').onclick = () => openCard($('num').value);
+$('num').onkeydown = e => { if (e.key === 'Enter') openCard($('num').value); };
+$('startCam').onclick = startCam;
+
+function startCam() {
+  $('startCam').style.display = 'none';
+  scanner = new Html5Qrcode('reader');
+  scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, text => openCard(text))
+    .catch(e => { $('msg').textContent = 'Kamera nicht verfügbar, Nummer eintippen'; $('startCam').style.display = ''; });
+}
+function stopCam() {
+  if (scanner) { scanner.stop().catch(() => {}); scanner = null; }
+}
+</script>
+</body>
+</html>

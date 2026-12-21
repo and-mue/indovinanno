@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Zeitreise Karten</title>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  @page { size: A4; margin: 10mm; }
+  body { font-family:-apple-system,system-ui,sans-serif; margin:0; }
+  h2 { font-size:12pt; margin:4mm 0; }
+  .sheet { display:grid; grid-template-columns:repeat(3, 60mm); gap:0; }
+  .c { width:60mm; height:60mm; box-sizing:border-box; border:0.2mm dashed #bbb;
+       display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4mm; }
+  .front { background:#1b1530; }
+  .front img { width:40mm; height:40mm; background:#fff; padding:2mm; border-radius:2mm; }
+  .back .year { font-size:30pt; font-weight:800; }
+  .back .title { font-size:11pt; font-weight:600; margin-top:2mm; }
+  .back .artist { font-size:9pt; color:#555; margin-top:1mm; }
+  .back .nr { font-size:7pt; color:#aaa; margin-top:3mm; }
+  .page { page-break-after: always; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+</head>
+<body>
+<div class="page"><h2>Vorderseiten</h2><div class="sheet" id="fronts"></div></div>
+<div class="page"><h2>Rückseiten (gespiegelt für Duplexdruck)</h2><div class="sheet" id="backs"></div></div>
+<script>
+fetch('songs.json').then(r => r.json()).then(songs => {
+  const fronts = document.getElementById('fronts'), backs = document.getElementById('backs');
+  // Rückseiten zeilenweise spiegeln, damit sie beim Duplexdruck (lange Kante) hinter der richtigen Vorderseite landen
+  const cols = 3;
+  songs.forEach(s => {
+    const qr = qrcode(0, 'M'); qr.addData(String(s.id).padStart(3, '0')); qr.make();
+    fronts.insertAdjacentHTML('beforeend', `<div class="c front"><img src="${qr.createDataURL(8, 0)}"></div>`);
+  });
+  for (let i = 0; i < songs.length; i += cols) {
+    const row = songs.slice(i, i + cols);
+    while (row.length < cols) row.push(null);
+    row.reverse().forEach(s => backs.insertAdjacentHTML('beforeend', s
+      ? `<div class="c back"><div class="year">${s.year}</div><div class="title">${s.title}</div><div class="artist">${s.artist}</div><div class="nr">#${String(s.id).padStart(3,'0')}</div></div>`
+      : `<div class="c"></div>`));
+  }
+});
+</script>
+</body>
+</html>
