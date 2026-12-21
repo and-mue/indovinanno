@@ -18,7 +18,7 @@
   #reveal { display:none; margin-top:16px; background:#fff; color:#1b1530; border-radius:16px; padding:20px 28px; }
   #reveal .year { font-size:56px; font-weight:800; } #reveal .artist { font-size:18px; opacity:.7; }
   #manual { margin-top:20px; display:flex; gap:8px; align-items:center; }
-  #manual input { width:80px; font-size:18px; padding:10px; border-radius:10px; border:0; text-align:center; }
+  #manual input { width:100px; font-size:18px; padding:10px; border-radius:10px; border:0; text-align:center; }
   .bar { height:6px; background:#ffffff33; border-radius:3px; width:240px; margin:12px auto; overflow:hidden; }
   .bar div { height:100%; width:0; background:#ff4f8b; }
   .links { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
@@ -33,7 +33,7 @@
 <div id="scan">
   <div id="reader"></div>
   <div style="text-align:center"><button class="primary" id="startCam">Karte scannen</button></div>
-  <div id="manual">Nummer: <input id="num" type="number" min="1"><button class="ghost" id="go">OK</button></div>
+  <div id="manual">Karte: <input id="num" type="text" placeholder="N042" autocapitalize="characters" autocomplete="off"><button class="ghost" id="go">OK</button></div>
 </div>
 
 <div id="card">
@@ -60,8 +60,9 @@ const $ = id => document.getElementById(id);
 fetch('songs.json').then(r => r.json()).then(s => songs = s);
 
 function openCard(text) {
-  const n = parseInt(String(text).replace(/\D/g, ''), 10);
-  const song = songs.find(s => s.id === n);
+  // Kartencode: Spielkürzel + Nummer, z. B. N042. Ohne Kürzel gilt N, führende Nullen sind egal.
+  const m = String(text).toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]*)0*(\d+)$/);
+  const song = m && songs.find(s => s.deck === (m[1] || 'N') && s.nr === +m[2]);
   if (!song) { $('msg').textContent = 'Karte ' + text + ' nicht gefunden'; return; }
   current = song;
   stopCam();
@@ -70,23 +71,23 @@ function openCard(text) {
   $('scan').style.display = 'none';
   $('card').style.display = 'block';
   $('reveal').style.display = 'none';
-  $('msg').textContent = 'Karte ' + n;
+  $('msg').textContent = 'Karte ' + song.code;
   $('play').textContent = '▶';
 }
 
 // Apple ändert Hörproben-Adressen gelegentlich: aktuelle Adresse abfragen, gespeicherte als Rückfall
 const fresh = {};
 async function refreshPreview(song) {
-  if (fresh[song.id]) return fresh[song.id];
+  if (fresh[song.code]) return fresh[song.code];
   try {
     const r = await fetch('https://itunes.apple.com/lookup?country=it&id=' + song.appleId).then(r => r.json());
     const t = r.results && r.results[0];
     if (t && t.previewUrl) {
-      fresh[song.id] = t.previewUrl;
+      fresh[song.code] = t.previewUrl;
       if (current === song && audio.paused && audio.currentTime === 0 && audio.src !== t.previewUrl) audio.src = t.previewUrl;
     }
   } catch (e) {}
-  return fresh[song.id];
+  return fresh[song.code];
 }
 audio.onerror = async () => {
   if (!current) return;

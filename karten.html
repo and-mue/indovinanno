@@ -30,9 +30,14 @@
 {
   const COLS = 4, PER_PAGE = 20;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const nr = id => String(id).padStart(3, '0');
+  // ?spiel=N wählt das Kartenspiel; ?dx=1&dy=-0.5 verschiebt die Rückseiten in mm, falls sie beim Druck versetzt landen
+  const q = new URLSearchParams(location.search);
+  const deck = (q.get('spiel') || 'N').toUpperCase();
+  const dx = parseFloat(q.get('dx')) || 0, dy = parseFloat(q.get('dy')) || 0;
 
-  fetch('songs.json').then(r => r.json()).then(songs => {
+  fetch('songs.json').then(r => r.json()).then(all => {
+    const songs = all.filter(s => s.deck === deck).sort((a, b) => a.nr - b.nr);
+    document.title = 'Zeitreise Karten ' + deck;
     const pages = Math.ceil(songs.length / PER_PAGE);
     let html = '';
     for (let p = 0; p < pages; p++) {
@@ -40,18 +45,18 @@
       while (chunk.length < PER_PAGE) chunk.push(null);
       const fronts = chunk.map(s => {
         if (!s) return '<div class="c"></div>';
-        const qr = qrcode(0, 'M'); qr.addData(nr(s.id)); qr.make();
+        const qr = qrcode(0, 'M'); qr.addData(s.code); qr.make();
         return `<div class="c front"><img src="${qr.createDataURL(8, 0)}"></div>`;
       }).join('');
       // Rückseiten zeilenweise gespiegelt: beim Duplexdruck über die lange Kante liegt jede Rückseite hinter ihrer Vorderseite
       let backs = '';
       for (let i = 0; i < PER_PAGE; i += COLS) {
         backs += chunk.slice(i, i + COLS).reverse().map(s => s
-          ? `<div class="c back"><div class="year">${esc(s.year)}</div><div class="title">${esc(s.title)}</div><div class="artist">${esc(s.artist)}</div><div class="nr">#${nr(s.id)}</div></div>`
+          ? `<div class="c back"><div class="year">${esc(s.year)}</div><div class="title">${esc(s.title)}</div><div class="artist">${esc(s.artist)}</div><div class="nr">${esc(s.code)}</div></div>`
           : '<div class="c"></div>').join('');
       }
       html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Vorderseite</div><div class="sheet">${fronts}</div></div>`;
-      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Rückseite</div><div class="sheet">${backs}</div></div>`;
+      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Rückseite</div><div class="sheet" style="transform:translate(${dx}mm,${dy}mm)">${backs}</div></div>`;
     }
     document.body.insertAdjacentHTML('afterbegin', html);
   });
