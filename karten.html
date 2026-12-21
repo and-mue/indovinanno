@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<title>Zeitreise Karten</title>
+<title>Indovinanno Karten</title>
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
   /* A4, Karten 5 × 5 cm, 4 Spalten × 5 Reihen = 20 Karten pro Blatt, Raster mittig auf dem Blatt */
@@ -13,14 +13,15 @@
           display:flex; align-items:center; justify-content:center; break-after:page; overflow:hidden; }
   .label { position:absolute; top:6mm; left:0; right:0; text-align:center; font-size:8pt; color:#999; }
   .sheet { display:grid; grid-template-columns:repeat(4, 50mm); grid-auto-rows:50mm; }
-  .c { box-sizing:border-box; border:0.2mm dashed #bbb; display:flex; flex-direction:column;
-       align-items:center; justify-content:center; text-align:center; padding:3mm; overflow:hidden; }
-  .front { background:#1b1530; }
-  .front img { width:36mm; height:36mm; background:#fff; padding:1.5mm; border-radius:1.5mm; }
-  .back .year { font-size:24pt; font-weight:800; line-height:1; }
-  .back .title { font-size:9pt; font-weight:600; margin-top:2mm; line-height:1.2; }
-  .back .artist { font-size:7.5pt; color:#555; margin-top:1mm; line-height:1.2; }
-  .back .nr { font-size:6pt; color:#aaa; margin-top:2mm; }
+  .c { box-sizing:border-box; width:50mm; height:50mm; position:relative; overflow:hidden; }
+  .c svg { position:absolute; inset:0; width:50mm; height:50mm; }
+  /* Schnittlinien nur vorne: nach dieser Seite schneiden, dann fällt leichter Versatz beim Duplexdruck hinten nicht auf */
+  .front::after { content:''; position:absolute; inset:0; border:0.2mm dashed #bbb; }
+  .back { display:flex; align-items:center; justify-content:center; }
+  .txt { position:relative; width:33mm; text-align:center; text-wrap:balance; font-size:9pt; }
+  .year { font-size:24pt; font-weight:800; line-height:1; }
+  .title { font-weight:600; margin-top:1.2mm; line-height:1.15; }
+  .artist { font-size:.84em; color:#555; margin-top:.8mm; line-height:1.15; }
   @media print { body { background:none; } .page { margin:0; } }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style>
@@ -29,36 +30,79 @@
 <script>
 {
   const COLS = 4, PER_PAGE = 20;
+  // Farbe pro Serie; neue Serien hier ergänzen
+  const FARBEN = { N: '#0b5c6b', S: '#9b1c3c', L: '#4b2e83' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // ?spiel=N wählt das Kartenspiel; ?dx=1&dy=-0.5 verschiebt die Rückseiten in mm, falls sie beim Druck versetzt landen
   const q = new URLSearchParams(location.search);
   const deck = (q.get('spiel') || 'N').toUpperCase();
   const dx = parseFloat(q.get('dx')) || 0, dy = parseFloat(q.get('dy')) || 0;
+  const F = FARBEN[deck] || '#333';
+
+  // Schallplatte, Maße in mm auf einer 50 × 50 Karte, Mittelpunkt 25/25
+  const ring = (r, w) => `<circle cx="25" cy="25" r="${r}" fill="none" stroke="${F}" stroke-width="${w}"/>`;
+  const pt = (r, grad) => [25 + r * Math.cos(grad * Math.PI / 180), 25 + r * Math.sin(grad * Math.PI / 180)];
+  const glanz = (i, a, b) => `<path d="M${pt(i, a)}L${pt(22.9, a)}A22.9 22.9 0 0 1 ${pt(22.9, b)}L${pt(i, b)}A${i} ${i} 0 0 0 ${pt(i, a)}Z" fill="#fff" opacity=".72"/>`;
+  const arm = `<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M45.8 4.6L46.6 26L42.6 34.5" stroke="#fff" stroke-width="2.4"/><path d="M45.8 4.6L46.6 26L42.6 34.5" stroke="${F}" stroke-width=".9"/></g>`
+    + `<path d="M43.3 33L41.9 36" stroke="#fff" stroke-width="3.6"/><path d="M43.2 33.2L42 35.8" stroke="${F}" stroke-width="2.1"/>`
+    + `<circle cx="45.8" cy="4.6" r="2.5" fill="#fff" stroke="${F}" stroke-width=".7"/><circle cx="45.8" cy="4.6" r="1" fill="${F}"/>`;
+  // Vorder- und Rückseite nutzen dieselbe Platte
+  const platte = [18.9, 19.35, 19.8, 20.25, 21.15, 21.6, 22.05, 22.5].map(r => ring(r, .22)).join('')
+    + glanz(18.5, -62, -38) + glanz(18.5, 118, 142) + ring(23.4, .7) + ring(18.1, .45) + arm;
+  let id = 0;
+  const bogen = (r, text, oben) => {
+    const k = 'b' + id++;
+    return `<path id="${k}" d="M${pt(r, 180)}A${r} ${r} 0 0 ${oben ? 1 : 0} ${pt(r, 0)}" fill="none"/>`
+      + `<text font-size="2" font-weight="700" letter-spacing=".3" fill="${F}" text-anchor="middle"><textPath href="#${k}" startOffset="50%">${esc(text)}</textPath></text>`;
+  };
+  const qrCode = (code, size) => {
+    const qr = qrcode(0, 'M'); qr.addData(code); qr.make();
+    const n = qr.getModuleCount(), o = 25 - size / 2;
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<path transform="translate(${o} ${o}) scale(${size / n})" d="${d}" fill="${F}" shape-rendering="crispEdges"/>`;
+  };
+  const leer = '<div class="c"></div>';
+  const vorne = s => s ? `<div class="c front"><svg viewBox="0 0 50 50">${platte}${qrCode(s.code, 23)}${bogen(14.8, '45 GIRI', true)}${bogen(17, 'INDOVINANNO', false)}</svg></div>` : leer;
+  const hinten = s => s ? `<div class="c back"><svg viewBox="0 0 50 50">${platte}${bogen(14.8, s.code, true)}${bogen(17, 'INDOVINANNO', false)}</svg>`
+    + `<div class="txt"><div class="year" style="color:${F}">${esc(s.year)}</div><div class="title">${esc(s.title)}</div><div class="artist">${esc(s.artist)}</div></div></div>` : leer;
+
+  // Schrift verkleinern, bis alle Zeilen ins runde Label passen
+  const passt = card => {
+    const b = card.getBoundingClientRect(), mm = b.width / 50, cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    // nur die Textzeilen messen, nicht die Kästen drumherum
+    const zeilen = [...card.querySelectorAll('.txt > div')].flatMap(e => {
+      const range = document.createRange(); range.selectNodeContents(e.firstChild); return [...range.getClientRects()];
+    });
+    return zeilen.every(r =>
+      Math.max(Math.abs(r.left - cx), Math.abs(r.right - cx)) <= 17 * mm &&
+      r.top >= cy - 14.5 * mm && r.bottom <= cy + 14 * mm &&
+      [r.left, r.right].every(x => [r.top, r.bottom].every(y => Math.hypot(x - cx, y - cy) <= 17.3 * mm)));
+  };
 
   fetch('songs.json').then(r => r.json()).then(all => {
     const songs = all.filter(s => s.deck === deck).sort((a, b) => a.nr - b.nr);
-    document.title = 'Zeitreise Karten ' + deck;
+    document.title = 'Indovinanno Karten ' + deck;
     const pages = Math.ceil(songs.length / PER_PAGE);
     let html = '';
     for (let p = 0; p < pages; p++) {
       const chunk = songs.slice(p * PER_PAGE, (p + 1) * PER_PAGE);
       while (chunk.length < PER_PAGE) chunk.push(null);
-      const fronts = chunk.map(s => {
-        if (!s) return '<div class="c"></div>';
-        const qr = qrcode(0, 'M'); qr.addData(s.code); qr.make();
-        return `<div class="c front"><img src="${qr.createDataURL(8, 0)}"></div>`;
-      }).join('');
       // Rückseiten zeilenweise gespiegelt: beim Duplexdruck über die lange Kante liegt jede Rückseite hinter ihrer Vorderseite
       let backs = '';
-      for (let i = 0; i < PER_PAGE; i += COLS) {
-        backs += chunk.slice(i, i + COLS).reverse().map(s => s
-          ? `<div class="c back"><div class="year">${esc(s.year)}</div><div class="title">${esc(s.title)}</div><div class="artist">${esc(s.artist)}</div><div class="nr">${esc(s.code)}</div></div>`
-          : '<div class="c"></div>').join('');
-      }
-      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Vorderseite</div><div class="sheet">${fronts}</div></div>`;
+      for (let i = 0; i < PER_PAGE; i += COLS) backs += chunk.slice(i, i + COLS).reverse().map(hinten).join('');
+      html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Vorderseite</div><div class="sheet">${chunk.map(vorne).join('')}</div></div>`;
       html += `<div class="page"><div class="label">Blatt ${p + 1} von ${pages}, Rückseite</div><div class="sheet" style="transform:translate(${dx}mm,${dy}mm)">${backs}</div></div>`;
     }
     document.body.insertAdjacentHTML('afterbegin', html);
+    const eng = [];
+    for (const card of document.querySelectorAll('.back')) {
+      const t = card.querySelector('.txt');
+      let pts = 9;
+      while (!passt(card) && pts > 5.5) t.style.fontSize = (pts -= .25) + 'pt';
+      if (pts < 9 || !passt(card)) eng.push(`${card.querySelector('.title').textContent}: ${pts}pt${passt(card) ? '' : ' PASST NICHT'}`);
+    }
+    document.body.dataset.eng = eng.join(' | ');
   });
 }
 </script>
