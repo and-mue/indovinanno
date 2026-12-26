@@ -135,8 +135,10 @@ de: {
   mKauf:n=>`${n}: Nimm die oberste Karte, dreh sie um und leg sie nach Jahr in deinen Zeitstrahl. Danach spielst du normal weiter.`,
   karten:(a,b)=>`${a} von ${b} Karten`, fehler:(a,b)=>`${a} von ${b} Fehlern`, gettoni:n=>`${n} Gettoni`, unser:'Unser Zeitstrahl',
   letzte:n=>`Letzte Runde! Das Ziel von ${n} Karten ist erreicht. Spielt die Runde noch zu Ende, dann gewinnen die meisten Karten.`,
-  duell:'Duell', duellInfo:'Alle raten bei jedem Song mit. Wer am nächsten am Jahr liegt, bekommt die Karte.', zielInfoDuell:'Ohne Startkarte.', vorbDuell:'Mischt die Karten und legt den Stapel mit dem QR-Code nach oben hin. Startkarten braucht ihr nicht. Legt Zettel und Stift bereit, falls jemand Titel und Interpret notieren will.',
-  duellAblauf:'Zieht die oberste Karte, ohne sie umzudrehen, und scannt sie. Hört den Song, dann tippen alle nacheinander heimlich das Jahr.', duellZettel:'Titel und Interpret gewusst? Notier beides auf einem Zettel.', duellFrage:'Gleich nah dran. Wer hat auch Titel und Interpret richtig notiert?', mDuell:n=>`${n} bekommt die Karte.`, mDuellMehrere:n=>`Je ein Punkt für ${n}.`,
+  duell:'Duell', duellInfo:'Alle raten bei jedem Song mit. Wer am nächsten am Jahr liegt, bekommt die Karte.', zielInfoDuell:'Ohne Startkarte.', vorbDuell:'Mischt die Karten und legt den Stapel mit dem QR-Code nach oben hin. Startkarten braucht ihr nicht.',
+  duellAblauf:'Zieht die oberste Karte, ohne sie umzudrehen, und scannt sie. Hört den Song, dann tippen alle nacheinander heimlich das Jahr.', mDuell:n=>`${n} bekommt die Karte.`, mDuellKeiner:'Kein Gewinner. Die Karte kommt weg und zählt nicht.',
+  gleichJahr:n=>`Gleich nah am Jahr: ${n}. Jetzt zählt der Interpret.`, gleichInterpret:n=>`Immer noch gleich: ${n}. Jetzt zählt der Titel.`, frageInterpret:n=>`${n}: Wer singt das?`, frageTitel:n=>`${n}: Wie heißt der Song?`,
+  frageGeheim:'Tipp die Antwort heimlich ein und gib das Handy weiter. Wenn du es nicht weißt, lass das Feld leer.', interpret:'Interpret', titel:'Titel', pruefen:'Die App hat vorgeschlagen, wer richtig liegt. Ändert die Häkchen, wenn etwas nicht stimmt.', keineAntwort:'keine Antwort', weiterTitel:'Gleichstand. Weiter mit dem Titel.', weiter:'Weiter',
   duellStart:n=>`Gleichstand: ${n}`, stechenInfo:'Zieht eine Karte, ohne sie umzudrehen, und scannt sie. Alle im Duell hören denselben Song und tippen heimlich das Jahr. Wer am nächsten dran ist, gewinnt.', ohneDuell:'Ohne Duell beenden',
   duellDran:n=>`${n}: Welches Jahr?`, duellGeheim:'Tipp das Jahr ein, ohne dass die anderen es sehen. Nach OK ist es verborgen. Gib dann das Handy weiter.', jahrFalsch:'Gib ein Jahr mit vier Ziffern ein.',
   duellGleich:n=>`Gleich nah dran: ${n}. Weiter mit der nächsten Karte.`, daneben:n=>n === 0 ? 'genau richtig' : n === 1 ? '1 Jahr daneben' : `${n} Jahre daneben`, zumErgebnis:'Zum Ergebnis', siegDuell:'Im Duell am nächsten dran.',
@@ -152,7 +154,7 @@ de: {
     ['So geht "Alt!"',['Ruf "Alt!", bevor die Karte umgedreht wird, und zeig im Zeitstrahl der Person am Zug auf die Stelle, die du für richtig hältst.','Du bekommst die Karte nur, wenn die Person am Zug falsch liegt und du richtig. Du legst sie dann nach Jahr in deinen eigenen Zeitstrahl.','Das Gettone ist in jedem Fall weg. Pro Song kann nur eine Person "Alt!" rufen.']],
     ['Beispiel',['Anna hat die Karten 1960 und 1970. Sie legt die neue Karte dazwischen.','Ben ruft "Alt!" und zeigt auf die Stelle nach 1970.','Die Karte zeigt 1975: Ben hat recht und legt sie in seinen eigenen Zeitstrahl.','Die Karte zeigt 1965: Anna hat recht und behält sie.']],
     ['Gemeinsam',[`Nur hier gibt es einen einzigen Zeitstrahl für alle, ohne Gettoni. Reihum legt eine Person die Karte, alle dürfen mitreden. Beim ${MAX_FEHLER}. Fehler ist das Spiel verloren.`]],
-    ['Spielart Duell',['Alle hören denselben Song und tippen nacheinander heimlich das Jahr ein. Es gibt keine Startkarte, keinen Zeitstrahl und keine Gettoni.','Wer am nächsten am richtigen Jahr liegt, bekommt die Karte.','Sind mehrere gleich nah dran, gewinnt, wer Titel und Interpret richtig notiert hat. Ist es dann noch gleich, bekommt jeder von ihnen einen Punkt.','Wer zuerst die gewählte Kartenzahl hat, gewinnt sofort. Schaffen das mehrere gleichzeitig, folgt ein Duell nur zwischen ihnen.']],
+    ['Spielart Duell',['Alle hören denselben Song und tippen nacheinander heimlich das Jahr ein. Es gibt keine Startkarte, keinen Zeitstrahl und keine Gettoni.','Wer am nächsten am richtigen Jahr liegt, bekommt die Karte.','Sind mehrere gleich nah dran, tippen sie heimlich den Interpreten ein, bei Gleichstand danach den Titel. Gibt es keinen Gewinner, kommt die Karte weg und zählt nicht.','Wer zuerst die gewählte Kartenzahl hat, gewinnt sofort.']],
     ['Wie viele Spieler?',['Am besten 2 bis 6 Spieler. Bei mehr Leuten spielt ihr in Teams.']]]
 },
 it: {
@@ -178,8 +180,10 @@ it: {
   mKauf:n=>`${n}: prendi la prima carta, girala e mettila nella tua linea del tempo secondo l'anno. Poi gioca normalmente.`,
   karten:(a,b)=>`${a} carte su ${b}`, fehler:(a,b)=>`${a} errori su ${b}`, gettoni:n=>`${n} gettoni`, unser:'La nostra linea del tempo',
   letzte:n=>`Ultimo giro! Il traguardo di ${n} carte è raggiunto. Finite il giro, poi vince chi ha più carte.`,
-  duell:'Duello', duellInfo:"Tutti indovinano a ogni canzone. Chi si avvicina di più all'anno prende la carta.", zielInfoDuell:'Senza carta iniziale.', vorbDuell:"Mescolate le carte e mettete il mazzo con il codice QR verso l'alto. Non servono carte iniziali. Tenete pronti carta e penna, se qualcuno vuole annotare titolo e interprete.",
-  duellAblauf:"Pescate la prima carta senza girarla e scansionatela. Ascoltate la canzone, poi ognuno a turno inserisce l'anno in segreto.", duellZettel:'Sai titolo e interprete? Scrivili su un foglietto.', duellFrage:'Alla stessa distanza. Chi ha scritto anche titolo e interprete giusti?', mDuell:n=>`${n} prende la carta.`, mDuellMehrere:n=>`Un punto a testa: ${n}.`,
+  duell:'Duello', duellInfo:"Tutti indovinano a ogni canzone. Chi si avvicina di più all'anno prende la carta.", zielInfoDuell:'Senza carta iniziale.', vorbDuell:"Mescolate le carte e mettete il mazzo con il codice QR verso l'alto. Non servono carte iniziali.",
+  duellAblauf:"Pescate la prima carta senza girarla e scansionatela. Ascoltate la canzone, poi ognuno a turno inserisce l'anno in segreto.", mDuell:n=>`${n} prende la carta.`, mDuellKeiner:'Nessun vincitore. La carta si scarta e non conta.',
+  gleichJahr:n=>`Alla stessa distanza dall'anno: ${n}. Ora conta l'interprete.`, gleichInterpret:n=>`Ancora parità: ${n}. Ora conta il titolo.`, frageInterpret:n=>`${n}: chi canta?`, frageTitel:n=>`${n}: come si intitola la canzone?`,
+  frageGeheim:'Scrivi la risposta in segreto e passa il telefono. Se non la sai, lascia il campo vuoto.', interpret:'Interprete', titel:'Titolo', pruefen:"L'app propone chi ha risposto bene. Cambiate le spunte se qualcosa non va.", keineAntwort:'nessuna risposta', weiterTitel:'Parità. Avanti con il titolo.', weiter:'Avanti',
   duellStart:n=>`Parità: ${n}`, stechenInfo:"Pescate una carta senza girarla e scansionatela. Chi è nel duello ascolta la stessa canzone e inserisce l'anno in segreto. Vince chi si avvicina di più.", ohneDuell:'Finisci senza duello',
   duellDran:n=>`${n}: che anno è?`, duellGeheim:"Scrivi l'anno senza farlo vedere agli altri. Dopo OK resta nascosto. Poi passa il telefono.", jahrFalsch:'Inserisci un anno di quattro cifre.',
   duellGleich:n=>`Alla stessa distanza: ${n}. Avanti con la prossima carta.`, daneben:n=>n === 0 ? 'anno esatto' : n === 1 ? '1 anno di differenza' : `${n} anni di differenza`, zumErgebnis:'Al risultato', siegDuell:"Nel duello si è avvicinato di più all'anno giusto.",
@@ -195,7 +199,7 @@ it: {
     ['Come funziona "Alt!"',['Grida "Alt!" prima che la carta venga girata e indica il posto che ti sembra giusto nella linea del tempo di chi è di turno.','Prendi la carta solo se chi è di turno sbaglia e tu hai ragione. Poi la metti nella tua linea del tempo, secondo l\'anno.','Il gettone è speso in ogni caso. Solo una persona per canzone può gridare "Alt!".']],
     ['Esempio',['Anna ha le carte 1960 e 1970. Mette la nuova carta in mezzo.','Ben grida "Alt!" e indica il posto dopo il 1970.','La carta dice 1975: Ben ha ragione e la mette nella propria linea del tempo.','La carta dice 1965: Anna ha ragione e la tiene.']],
     ['Insieme',[`Solo qui c'è un'unica linea del tempo per tutti, senza gettoni. A turno una persona mette la carta e tutti possono dare consigli. Al ${MAX_FEHLER}º errore la partita è persa.`]],
-    ['Modalità Duello',["Tutti ascoltano la stessa canzone e inseriscono a turno l'anno in segreto. Non ci sono carta iniziale, linea del tempo e gettoni.","Chi si avvicina di più all'anno giusto prende la carta.",'Se più persone sono alla stessa distanza, vince chi ha scritto titolo e interprete giusti. Se è ancora parità, ognuna di loro riceve un punto.','Chi arriva per primo al numero di carte scelto vince subito. Se ci arrivano in più persone insieme, segue un duello solo tra loro.']],
+    ['Modalità Duello',["Tutti ascoltano la stessa canzone e inseriscono a turno l'anno in segreto. Non ci sono carta iniziale, linea del tempo e gettoni.","Chi si avvicina di più all'anno giusto prende la carta.","Se più persone sono alla stessa distanza, scrivono in segreto l'interprete e, se è ancora parità, il titolo. Se non c'è un vincitore, la carta si scarta e non conta.",'Chi arriva per primo al numero di carte scelto vince subito.']],
     ['Quanti giocatori?',['Meglio da 2 a 6 giocatori. Se siete di più, giocate a squadre.']]]
 },
 en: {
@@ -221,8 +225,10 @@ en: {
   mKauf:n=>`${n}: take the top card, turn it over and put it in your timeline in order of year. Then play your turn as usual.`,
   karten:(a,b)=>`${a} of ${b} cards`, fehler:(a,b)=>`${a} of ${b} mistakes`, gettoni:n=>`${n} gettoni`, unser:'Our timeline',
   letzte:n=>`Last round! The goal of ${n} cards has been reached. Finish the round, then the most cards win.`,
-  duell:'Duel', duellInfo:'Everyone guesses on every song. The closest to the year gets the card.', zielInfoDuell:'No starting card.', vorbDuell:'Shuffle the cards and place the pile with the QR codes facing up. You do not need starting cards. Keep pen and paper ready in case someone wants to note the title and artist.',
-  duellAblauf:'Draw the top card without turning it over and scan it. Listen to the song, then everyone secretly enters the year in turn.', duellZettel:'Know the title and artist? Write both on a piece of paper.', duellFrage:'Equally close. Who also wrote down the right title and artist?', mDuell:n=>`${n} gets the card.`, mDuellMehrere:n=>`One point each: ${n}.`,
+  duell:'Duel', duellInfo:'Everyone guesses on every song. The closest to the year gets the card.', zielInfoDuell:'No starting card.', vorbDuell:'Shuffle the cards and place the pile with the QR codes facing up. You do not need starting cards.',
+  duellAblauf:'Draw the top card without turning it over and scan it. Listen to the song, then everyone secretly enters the year in turn.', mDuell:n=>`${n} gets the card.`, mDuellKeiner:'No winner. Discard the card, it does not count.',
+  gleichJahr:n=>`Equally close to the year: ${n}. Now the artist decides.`, gleichInterpret:n=>`Still equal: ${n}. Now the title decides.`, frageInterpret:n=>`${n}: who is the artist?`, frageTitel:n=>`${n}: what is the song called?`,
+  frageGeheim:'Secretly enter your answer and pass the phone on. If you do not know, leave the field empty.', interpret:'Artist', titel:'Title', pruefen:'The app suggests who is right. Change the ticks if something is wrong.', keineAntwort:'no answer', weiterTitel:'Tie. On to the title.', weiter:'Continue',
   duellStart:n=>`Tie: ${n}`, stechenInfo:'Draw a card without turning it over and scan it. Everyone in the duel hears the same song and secretly enters the year. The closest guess wins.', ohneDuell:'End without a duel',
   duellDran:n=>`${n}: which year?`, duellGeheim:'Enter the year without letting the others see it. It is hidden after OK. Then pass the phone on.', jahrFalsch:'Enter a four-digit year.',
   duellGleich:n=>`Equally close: ${n}. On to the next card.`, daneben:n=>n === 0 ? 'exactly right' : n === 1 ? '1 year off' : `${n} years off`, zumErgebnis:'To the result', siegDuell:'Closest guess in the duel.',
@@ -238,7 +244,7 @@ en: {
     ['How "Alt!" works',['Call "Alt!" before the card is turned over and point to the place you think is right in the timeline of the player whose turn it is.','You only get the card if that player is wrong and you are right. You then put it in your own timeline, in order of year.','The gettone is spent either way. Only one person per song can call "Alt!".']],
     ['Example',['Anna has the cards 1960 and 1970. She puts the new card between them.','Ben calls "Alt!" and points to the place after 1970.','The card says 1975: Ben is right and puts it in his own timeline.','The card says 1965: Anna is right and keeps it.']],
     ['Together',[`Only here is there a single timeline for everyone, without gettoni. Players take turns placing the card, and everyone can give advice. Mistake number ${MAX_FEHLER} loses the game.`]],
-    ['Duel mode',['Everyone hears the same song and secretly enters the year in turn. There is no starting card, no timeline and no gettoni.','The closest to the right year gets the card.','If several are equally close, whoever wrote down the right title and artist wins. If it is still equal, each of them gets a point.','The first to reach the chosen number of cards wins right away. If several get there at once, a duel between them follows.']],
+    ['Duel mode',['Everyone hears the same song and secretly enters the year in turn. There is no starting card, no timeline and no gettoni.','The closest to the right year gets the card.','If several are equally close, they secretly enter the artist and, if still tied, the title. If there is no winner, the card is discarded and does not count.','The first to reach the chosen number of cards wins right away.']],
     ['How many players?',['Best with 2 to 6 players. With more people, play in teams.']]]
 }};
 
@@ -282,8 +288,8 @@ function spielStart(modus) {
   gehe(S.phase);
 }
 // Duell: im Duellmodus bei jedem Song mit allen, sonst nur als Stechen bei Gleichstand am Ende
-const neuesDuell = wer => ({ wer, tipps: [], gewusst: [], sieger: null });
-const stechen = () => S.modus !== 'duell' || S.stechen;
+const neuesDuell = wer => ({ wer, tipps: [], sieger: null });
+const stechen = () => S.modus !== 'duell';
 function naechsterZug(info) {
   audio.pause();
   if (S.spieler.length) S.dran = (S.dran + 1) % S.spieler.length;
@@ -347,25 +353,41 @@ const AKTION = {
     const v = $('tipp').value.trim();
     if (!/^(19|20)\d\d$/.test(v)) return meldung(t('jahrFalsch'));
     S.duell.tipps.push(+v);
-    gehe(S.duell.tipps.length < S.duell.wer.length ? 'duellTipp' : 'duellLoesung');
+    if (S.duell.tipps.length < S.duell.wer.length) return gehe('duellTipp');
+    const b = duellBeste();
+    if (stechen() || b.length === 1) return gehe('duellLoesung');
+    starteFrage('artist', b);
+  },
+  antwort: () => {
+    const f = S.duell.frage;
+    f.antworten.push($('antwort').value.trim());
+    if (f.antworten.length < f.wer.length) return gehe('duellFrage');
+    f.richtig = f.wer.filter((_, k) => passt(f.antworten[k], current[f.art]));
+    gehe('duellPruefung');
+  },
+  duellRichtig: v => { const f = S.duell.frage; f.richtig = f.richtig.includes(+v) ? f.richtig.filter(i => i !== +v) : [...f.richtig, +v]; render(); },
+  pruefungWeiter: () => {
+    const f = S.duell.frage;
+    merkeSchritt();
+    if (f.richtig.length !== 1 && f.art === 'artist') return starteFrage('title', f.richtig.length ? f.richtig : f.wer);
+    S.duell.gewinner = f.richtig.length === 1 ? f.richtig : [];
+    gehe('duellLoesung');
   },
   duellWeiter: () => {
-    const b = duellGewinner();
+    const g = duellGewinner();
     merkeSchritt(); audio.pause();
     S.karte = null;
     if (stechen()) {
-      if (b.length === 1) S.duell.sieger = b[0]; else S.duell = neuesDuell(b);
-      return gehe(b.length === 1 ? 'ende' : 'duell');
+      if (g.length === 1) S.duell.sieger = g[0]; else S.duell = neuesDuell(g);
+      return gehe(g.length === 1 ? 'ende' : 'duell');
     }
-    b.forEach(i => S.spieler[i].karten++);
-    S.info = [b.length === 1 ? 'mDuell' : 'mDuellMehrere', duellNamen(b)];
-    const vorn = spitze(), fertig = S.spieler.some(p => p.karten >= S.ziel);
-    if (fertig && vorn.length === 1) return gehe('ende');
-    if (fertig) S.stechen = true; else S.runde++;
-    S.duell = neuesDuell(fertig ? vorn : S.spieler.map((p, i) => i));
+    g.forEach(i => S.spieler[i].karten++);
+    S.info = g.length ? ['mDuell', duellNamen(g)] : ['mDuellKeiner'];
+    if (S.spieler.some(p => p.karten >= S.ziel)) return gehe('ende');
+    S.runde++;
+    S.duell = neuesDuell(S.spieler.map((p, i) => i));
     gehe('duell');
   },
-  duellGewusst: v => { const g = S.duell.gewusst, k = g.indexOf(+v); if (k < 0) g.push(+v); else g.splice(k, 1); render(); },
   undo: () => { audio.pause(); S = JSON.parse(verlauf.pop()); gehe(S.phase); },
   beenden: () => { merkeSchritt(); S.abbruch = true; gehe('ende'); },
 };
@@ -378,6 +400,7 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'num') AKTION.nummer();
   else if (e.target.id === 'tipp') AKTION.tipp();
+  else if (e.target.id === 'antwort') AKTION.antwort();
   else if (e.target.dataset.name) {
     const f = [...document.querySelectorAll('.name input')], n = f[f.indexOf(e.target) + 1];
     if (n) n.focus(); else if (cfg.namen.length < MAX_SPIELER && e.target.value.trim()) AKTION.dazu();
@@ -433,8 +456,24 @@ const spitze = () => S.spieler.map((p, i) => i).filter(i => !S.spieler.some(x =>
 // Duell: Wer liegt am nächsten am richtigen Jahr? Mehrere, wenn sie gleich nah dran sind
 const abstand = k => Math.abs(S.duell.tipps[k] - current.year);
 const duellBeste = () => { const d = S.duell.wer.map((_, k) => abstand(k)), m = Math.min(...d); return S.duell.wer.filter((_, k) => d[k] === m); };
-// Im Duellmodus entscheiden bei gleichem Abstand Titel und Interpret, sonst bekommen alle Besten einen Punkt
-const duellGewinner = () => { const b = duellBeste(), g = stechen() ? [] : b.filter(i => S.duell.gewusst.includes(i)); return g.length ? g : b; };
+// Duellmodus: Bei gleichem Abstand entscheidet der Interpret, dann der Titel. Sonst gewinnt niemand und die Karte zählt nicht.
+const duellGewinner = () => { const b = duellBeste(); return stechen() || b.length === 1 ? b : S.duell.gewinner || []; };
+const starteFrage = (art, wer) => { S.duell.frage = { art, wer: S.duell.wer.filter(i => wer.includes(i)), antworten: [], richtig: [] }; gehe('duellFrage'); };
+// Vorschlag, ob eine Antwort stimmt. Akzente, Artikel, Zusätze in Klammern und kleine Tippfehler sind egal. Die Spieler können ihn ändern.
+const FUELL = ['the', 'a', 'il', 'lo', 'la', 'l', 'i', 'gli', 'le', 'un', 'una', 'e', 'and', 'der', 'die', 'das', 'und'];
+const worte = x => { const w = x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), k = w.filter(y => !FUELL.includes(y)); return k.length ? k : w; };
+function tippfehler(a, b) {
+  let z = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(z[j] + 1, n[j - 1] + 1, z[j - 1] + (a[i - 1] !== b[j - 1])); z = n; }
+  return z[b.length];
+}
+const aehnlich = (a, b) => tippfehler(a, b) <= Math.floor(Math.max(a.length, b.length) / 4);
+function passt(antwort, loesung) {
+  const a = worte(antwort); if (!a.length) return false;
+  const teile = [loesung, loesung.replace(/\(.*?\)/g, ''), ...(loesung.match(/\((.*?)\)/g) || []), ...loesung.split(/ [&e] |,/)];
+  return teile.map(worte).filter(w => w.length).some(w => aehnlich(a.join(''), w.join(''))
+    || w.filter(x => a.some(y => aehnlich(x, y))).join('').length >= .5 * w.join('').length);
+}
 // Rangliste: gleiche Karten und gleiche Gettoni, gleicher Platz
 function rangliste() {
   if (!['gegen', 'duell'].includes(S.modus)) return stand();
@@ -511,16 +550,29 @@ const SEITE = {
   duellTipp() {
     const p = S.spieler[S.duell.wer[S.duell.tipps.length]];
     return [`<div class="runde">${esc(t('duell'))}</div>` + kopf(t('duellDran', p.name)), `<button class="platte" data-a="play">${plattenSvg(current.code, SYMBOL)}</button>
-      <p>${esc(t('duellGeheim'))}${stechen() ? '' : ' ' + esc(t('duellZettel'))}</p>
+      <p>${esc(t('duellGeheim'))}</p>
       <div class="nummer"><input type="text" id="tipp" inputmode="numeric" maxlength="4" placeholder="19??" aria-label="${esc(t('duellDran', p.name))}" autocomplete="off">${btn('tipp', t('ok'), true)}</div>
       <div class="fuss">${link('zurueck', t('zurueck'))}</div>`];
   },
+  duellFrage() {
+    const f = S.duell.frage, p = S.spieler[f.wer[f.antworten.length]], frage = t(f.art === 'artist' ? 'frageInterpret' : 'frageTitel', p.name);
+    return [`<div class="hinweis">${esc(t(f.art === 'artist' ? 'gleichJahr' : 'gleichInterpret', duellNamen(f.wer)))}</div><div class="runde">${esc(t('duell'))}</div>` + kopf(frage), `<button class="platte" data-a="play">${plattenSvg(current.code, SYMBOL)}</button>
+      <p>${esc(t('frageGeheim'))}</p>
+      <div class="nummer"><input type="text" id="antwort" maxlength="60" aria-label="${esc(frage)}" autocomplete="off" autocorrect="off" spellcheck="false">${btn('antwort', t('ok'), true)}</div>`];
+  },
+  duellPruefung() {
+    const f = S.duell.frage, g = f.richtig;
+    return [`<div class="runde">${esc(t(f.art === 'artist' ? 'interpret' : 'titel'))}</div>` + kopf(current[f.art], t('pruefen')),
+      f.wer.map((i, k) => `<label class="check"><input type="checkbox" data-a="duellRichtig" data-v="${i}" ${g.includes(i) ? 'checked' : ''}><span>${esc(S.spieler[i].name)}: ${esc(f.antworten[k] || t('keineAntwort'))}</span></label>`).join('')
+      + `<div class="hinweis" style="margin-top:14px">${esc(g.length === 1 ? t('mDuell', duellNamen(g)) : t(f.art === 'artist' ? 'weiterTitel' : 'mDuellKeiner'))}</div>${btn('pruefungWeiter', t('weiter'), true)}`];
+  },
   duellLoesung() {
-    const b = duellBeste(), g = duellGewinner(), l = S.duell.wer.map((i, k) => ({ i, k })).sort((x, y) => abstand(x.k) - abstand(y.k));
-    return ['', `${labelPlatte(current)}<h2>${esc(!stechen() ? t(g.length === 1 ? 'mDuell' : 'mDuellMehrere', duellNamen(g)) : t(b.length === 1 ? 'sieg' : 'duellGleich', duellNamen(b)))}</h2>
-      ${!stechen() && b.length > 1 ? `<p>${esc(t('duellFrage'))}</p><div class="chips">${b.map(i => `<button data-a="duellGewusst" data-v="${i}" aria-pressed="${S.duell.gewusst.includes(i)}">${esc(S.spieler[i].name)}</button>`).join('')}</div>` : ''}
+    const g = duellGewinner(), l = S.duell.wer.map((i, k) => ({ i, k })).sort((x, y) => abstand(x.k) - abstand(y.k));
+    const h = stechen() ? t(g.length === 1 ? 'sieg' : 'duellGleich', duellNamen(g)) : g.length ? t('mDuell', duellNamen(g)) : t('mDuellKeiner');
+    return ['', `${labelPlatte(current)}<h2>${esc(h)}</h2>
       <ul class="stand">${l.map(({ i, k }) => `<li class="${g.includes(i) ? 'dran' : ''}"><div class="oben"><span class="namen"><span class="n">${esc(S.spieler[i].name)}</span><span class="klein">${esc(t('daneben', abstand(k)))}</span></span><span class="k"><b>${S.duell.tipps[k]}</b></span></div></li>`).join('')}</ul>
-      <div style="height:20px"></div>${btn('duellWeiter', t(g.length === 1 && (stechen() || S.spieler[g[0]].karten + 1 >= S.ziel) ? 'zumErgebnis' : 'naechste'), true)}`];
+      <div style="height:20px"></div>${btn('duellWeiter', t(g.length === 1 && (stechen() || S.spieler[g[0]].karten + 1 >= S.ziel) ? 'zumErgebnis' : 'naechste'), true)}
+      <div class="fuss">${S.duell.gewinner && verlauf.length ? link('undo', t('rueck')) : ''}</div>`];
   },
   ende() {
     let h, info = '';
